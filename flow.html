@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>양산 재활귀가 디딤돌 — 내게 해당되는 것 찾기</title>
+<meta name="description" content="뇌졸중·파킨슨병 등 신경계 질환 환자와 보호자가 몇 가지만 답하면, 지금 확인하실 제도만 추려서 보여드립니다.">
+<meta name="theme-color" content="#bf4418">
+<meta property="og:title" content="양산 재활귀가 디딤돌 — 내게 해당되는 것 찾기">
+<meta property="og:description" content="몇 가지만 답하시면, 지금 확인하실 제도만 추려서 보여드립니다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<!-- ===== 접속 측정: GA4를 쓰시려면 아래 주석을 풀고 G-XXXXXXXXXX 자리에 측정 ID를 넣으세요 =====
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+====================================================================================== -->
+
+<style>
+:root{
+  --bg:#ffffff; --surface:#f7f5f3; --line:#e3ddd8;
+  --fg:#1b1917; --muted:#6d655e; --faint:#9a938c;
+  --accent:#bf4418; --accent-soft:#fcefe8; --on-accent:#ffffff;
+  --ok:#17663f; --ok-soft:#e8f4ed;
+  --warn:#8a5a00; --warn-soft:#fdf4e0;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --r:14px;
+  --base:18px;
+  color-scheme:light;
+}
+:root[data-size="big"]{ --base:21px; }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --surface:#221e18; --line:#39322a;
+    --fg:#f3efea; --muted:#a79d93; --faint:#7d746b;
+    --accent:#ff8a5c; --accent-soft:#3a2117; --on-accent:#1d0c04;
+    --ok:#5fd199; --ok-soft:#1b3328;
+    --warn:#f0b951; --warn-soft:#332816;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17150f; --surface:#221e18; --line:#39322a;
+  --fg:#f3efea; --muted:#a79d93; --faint:#7d746b;
+  --accent:#ff8a5c; --accent-soft:#3a2117; --on-accent:#1d0c04;
+  --ok:#5fd199; --ok-soft:#1b3328;
+  --warn:#f0b951; --warn-soft:#332816;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--font);font-size:var(--base);line-height:1.55;
+  -webkit-text-size-adjust:100%;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+img{max-width:100%}
+[hidden]{display:none !important}
+.wrap{
+  max-width:600px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:18px 56px;
+}
+
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.brand{font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:-.2px;text-decoration:none}
+.sizebtns{margin-left:auto;display:flex;gap:6px}
+.sizebtns button{
+  font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);border-radius:8px;padding:5px 11px;line-height:1.2;
+}
+.sizebtns button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.sizebtns button:first-child{font-size:.82rem}
+.sizebtns button:last-child{font-size:1.02rem;font-weight:700}
+.steps{display:flex;gap:5px;align-items:center;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--accent)}
+
+.q{font-size:1.5rem;line-height:1.32;font-weight:900;letter-spacing:-.7px;margin:0 0 6px}
+.qsub{color:var(--muted);font-size:.9rem;margin:0 0 24px}
+.choices{display:flex;flex-direction:column;gap:12px}
+.choice{
+  display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:inherit;
+  background:var(--bg);border:2px solid var(--line);border-radius:var(--r);
+  padding:16px 20px;min-height:80px;transition:border-color .12s,background .12s,transform .08s;
+}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.choice:active{transform:scale(.99)}
+.choice:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.choice b{display:block;font-size:1.17rem;font-weight:700;letter-spacing:-.4px}
+.choice span{display:block;color:var(--muted);font-size:.87rem;margin-top:3px}
+.back{margin-top:22px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--muted);padding:8px 0}
+.back:hover{color:var(--accent)}
+
+.rhead h1{font-size:1.39rem;line-height:1.35;font-weight:900;letter-spacing:-.7px;margin:0 0 4px}
+.rhead p{margin:0;color:var(--muted);font-size:.87rem}
+.bar{height:10px;border-radius:999px;background:var(--surface);overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;width:0;transition:width .3s}
+.barlab{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:16px}
+
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.seg button{flex:1;font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;background:var(--bg);color:var(--muted);border:none;padding:11px 6px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
+.done-banner{background:var(--ok-soft);border:1px solid var(--ok);border-radius:var(--r);padding:16px 18px;margin-bottom:18px}
+.done-banner b{color:var(--ok);font-size:1rem;display:block}
+.done-banner span{font-size:.84rem;color:var(--muted)}
+
+.list{display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);overflow:hidden}
+.item.done,.item.na{background:var(--surface)}
+.item.na{opacity:.62}
+.item.off{opacity:.45;border-style:dashed}
+.itop{display:flex;gap:14px;padding:17px 18px;align-items:flex-start;cursor:pointer}
+.item.off .itop{cursor:default}
+.box{flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:2.5px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.item.done .box{background:var(--accent);border-color:var(--accent)}
+.item.na .box{background:var(--line);border-color:var(--line)}
+.box svg{width:19px;height:19px;opacity:0;stroke:var(--on-accent)}
+.item.done .box svg{opacity:1}
+.box em{font-style:normal;font-size:.85rem;font-weight:900;color:var(--muted);display:none}
+.item.na .box em{display:block}
+.item.na .box svg{display:none}
+.itxt{min-width:0;flex:1}
+.ttl{font-size:1.09rem;font-weight:700;letter-spacing:-.4px;line-height:1.4}
+.item.done .ttl,.item.na .ttl{color:var(--muted)}
+.desc{font-size:.87rem;color:var(--muted);margin-top:5px}
+.item.done .desc,.item.na .desc{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.tag{display:inline-block;font-size:.67rem;font-weight:700;letter-spacing:.2px;background:var(--accent-soft);color:var(--accent);padding:2.5px 8px;border-radius:6px}
+.tag.later{background:var(--surface);color:var(--muted)}
+.tag.pre{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tag.nalab{background:var(--line);color:var(--muted)}
+
+.warnline{border-top:1px solid var(--line);background:var(--warn-soft);padding:13px 18px;font-size:.84rem;color:var(--warn);line-height:1.5}
+.item.done .warnline,.item.na .warnline,.item.off .warnline{display:none}
+
+.call{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:14px 18px;text-decoration:none;color:var(--accent);font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
+.call:hover{background:var(--accent-soft)}
+.call .who{font-size:.8rem;color:var(--muted);font-weight:500;text-align:right}
+.where{border-top:1px solid var(--line);padding:13px 18px;font-size:.87rem;color:var(--muted)}
+.item.done .call,.item.na .call,.item.done .where,.item.na .where{display:none}
+.naline{border-top:1px solid var(--line);display:flex}
+.naline button{flex:1;font-family:inherit;font-size:.8rem;cursor:pointer;background:none;border:none;color:var(--faint);padding:11px 18px;text-align:left}
+.naline button:hover{color:var(--accent)}
+.item.off .naline{display:none}
+
+.note{border:1px dashed var(--line);border-radius:var(--r);padding:16px 18px;font-size:.87rem;color:var(--muted);line-height:1.6}
+.note b{color:var(--fg)}
+
+.orgs{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.orgs h2{font-size:1.06rem;font-weight:900;letter-spacing:-.4px;margin:0 0 4px}
+.orgs .sub{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.orgs dl{margin:0;display:flex;flex-direction:column;gap:11px}
+.orgs dt{font-size:.92rem;font-weight:700}
+.orgs dd{margin:1px 0 0;font-size:.84rem;color:var(--muted);line-height:1.5}
+
+.foot{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.ghost{font-family:inherit;font-size:.9rem;cursor:pointer;background:none;border:1px solid var(--line);border-radius:10px;color:var(--muted);padding:13px;width:100%}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.link{display:block;text-align:center;text-decoration:none;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.95rem;padding:16px;border-radius:10px}
+.tiny{font-size:.72rem;color:var(--muted);line-height:1.6;margin-top:22px}
+.tiny a{color:var(--muted)}
+.share{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.share p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.share textarea,.share input{
+  width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  border:1px solid var(--line);border-radius:8px;padding:11px;
+  background:var(--surface);color:var(--fg);resize:none;
+}
+.share textarea{font-size:.74rem;min-height:66px}
+.share input{font-size:.9rem;background:var(--bg);letter-spacing:.5px}
+.btn{font-family:inherit;font-size:.87rem;font-weight:700;cursor:pointer;background:var(--accent);color:var(--on-accent);border:none;border-radius:8px;padding:13px}
+.msg{font-size:.8rem;font-weight:700;color:var(--ok)}
+.msg.bad{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="brand" href="./">양산 재활귀가 디딤돌</a>
+    <div class="sizebtns">
+      <button id="sizeNormal" aria-pressed="true" aria-label="기본 글자 크기">가</button>
+      <button id="sizeBig" aria-pressed="false" aria-label="큰 글자 크기">가+</button>
+    </div>
+  </div>
+  <div class="steps" id="steps"></div>
+
+  <!-- Q1 보험 -->
+  <section id="s1">
+    <h1 class="q">어떤 보험으로 치료받고 계신가요?</h1>
+    <p class="qsub">보험에 따라 받으실 수 있는 제도가 크게 달라집니다.</p>
+    <div class="choices">
+      <button class="choice" data-k="ins" data-v="hi"><b>건강보험</b><span>대부분의 경우입니다</span></button>
+      <button class="choice" data-k="ins" data-v="ma"><b>의료급여 (1종 · 2종)</b><span>의료급여증을 쓰시는 경우</span></button>
+      <button class="choice" data-k="ins" data-v="si"><b>산재보험</b><span>일하다 다치셨거나 업무상 질병으로 승인받은 경우</span></button>
+      <button class="choice" data-k="ins" data-v="ai"><b>자동차보험</b><span>교통사고로 치료받고 계신 경우</span></button>
+      <button class="choice" data-k="ins" data-v="unk"><b>잘 모르겠습니다</b><span>우선 건강보험 기준으로 보여드립니다</span></button>
+    </div>
+    <button class="back" id="haveCode">가족에게 받으신 주소나 코드가 있으신가요?</button>
+    <div class="share" id="codePanel" hidden>
+      <p>받으신 주소 전체를 붙여넣거나, 끝에 붙은 코드만 적어주세요.</p>
+      <input id="codeIn" placeholder="GSHN100000000000" autocomplete="off" spellcheck="false">
+      <button class="btn" id="codeBtn">불러오기</button>
+      <span class="msg bad" id="codeErr" hidden>주소나 코드를 다시 확인해 주세요.</span>
+    </div>
+  </section>
+
+  <!-- Q2 진단 -->
+  <section id="s2" hidden>
+    <h1 class="q">어떤 진단을 받으셨나요?</h1>
+    <p class="qsub">진단에 따라 병원비를 덜어주는 제도가 달라집니다.</p>
+    <div class="choices">
+      <button class="choice" data-k="dx" data-v="stroke"><b>뇌졸중</b><span>뇌경색 · 뇌출혈 등 뇌혈관질환</span></button>
+      <button class="choice" data-k="dx" data-v="park"><b>파킨슨병</b><span>파킨슨병 · 파킨슨증후군</span></button>
+      <button class="choice" data-k="dx" data-v="etc"><b>그 밖의 신경계 질환</b><span>외상성 뇌손상, 척수손상 등</span></button>
+    </div>
+    <button class="back" data-go="1">← 이전으로</button>
+  </section>
+
+  <!-- Q3 장소 -->
+  <section id="s3" hidden>
+    <h1 class="q">지금 어디에 계신가요?</h1>
+    <p class="qsub">앞으로 가실 곳이 정해졌다면 그곳으로 골라주세요.</p>
+    <div class="choices">
+      <button class="choice" data-k="place" data-v="home"><b>집에 계십니다</b><span>방문요양·주간보호를 이용하시는 경우도 포함됩니다</span></button>
+      <button class="choice" data-k="place" data-v="hosp"><b>병원에 계십니다</b><span>재활병원 · 요양병원 등 의료기관</span></button>
+      <button class="choice" data-k="place" data-v="fac"><b>요양원 등 시설에 계십니다</b><span>노인요양시설 · 공동생활가정 (병원이 아닌 곳)</span></button>
+    </div>
+    <button class="back" id="back3">← 이전으로</button>
+  </section>
+
+  <!-- Q4 등급 -->
+  <section id="s4" hidden>
+    <h1 class="q">장기요양등급을 받으셨나요?</h1>
+    <p class="qsub">건강보험공단에서 1~5등급 또는 인지지원등급을 받으셨는지 여쭙는 것입니다.</p>
+    <div class="choices">
+      <button class="choice" data-k="grade" data-v="yes"><b>네, 받았습니다</b><span>판정 결과를 받으셨습니다</span></button>
+      <button class="choice" data-k="grade" data-v="wait"><b>신청하고 결과를 기다리는 중입니다</b><span>아직 판정이 나오지 않았습니다</span></button>
+      <button class="choice" data-k="grade" data-v="no"><b>아직 신청하지 않았습니다</b><span>또는 신청했는지 잘 모르겠습니다</span></button>
+    </div>
+    <button class="back" data-go="3">← 이전으로</button>
+  </section>
+
+  <!-- 결과 -->
+  <section id="s5" hidden>
+    <div class="rhead">
+      <h1 id="rtitle">지금 확인하실 것</h1>
+      <p id="rsub"></p>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="barlab"><span id="cnt"></span><span id="hint">하나씩 전화만 하시면 됩니다</span></div>
+
+    <div class="seg">
+      <button id="tabMine" aria-pressed="true">내게 해당되는 것</button>
+      <button id="tabAll" aria-pressed="false">전체 보기</button>
+    </div>
+
+    <div id="banner" hidden class="done-banner">
+      <b>모두 확인하셨습니다</b>
+      <span>남은 것은 천천히 하셔도 되는 제도들입니다. 아래 자세히 보기에서 확인해 보세요.</span>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <div class="orgs">
+      <h2>재활을 이어서 받을 수 있는 곳</h2>
+      <p class="sub">한 가지만 있는 것이 아닙니다. 상태와 형편에 맞춰 고르시면 됩니다.</p>
+      <dl>
+        <dt>재활병원 · 외래 재활</dt>
+        <dd>재활의학과 전문의와 치료사가 있는 곳. 입원과 통원 모두 가능합니다.</dd>
+        <dt>요양병원</dt>
+        <dd>의료기관입니다. 입원 중에는 장기요양 재가급여와 복지용구를 쓰실 수 없습니다.</dd>
+        <dt>요양원(노인요양시설)</dt>
+        <dd>장기요양 시설급여로 입소합니다. 등급이 있어야 하고, 의료진 상주는 병원과 다릅니다.</dd>
+        <dt>주간보호센터</dt>
+        <dd>낮에만 모시고 저녁에 집으로 옵니다. 등급이 있으면 이용하실 수 있습니다.</dd>
+        <dt>방문요양 · 방문간호</dt>
+        <dd>집으로 찾아옵니다. 집에서 지내시면서 돌봄을 받는 방법입니다.</dd>
+        <dt>양산시보건소</dt>
+        <dd>방문건강관리, 지역사회중심재활사업 등. 055-392-5102</dd>
+      </dl>
+    </div>
+
+    <div class="foot">
+      <a class="link" href="./">제도별 금액 · 조건 자세히 보기</a>
+      <button class="ghost" id="shareBtn">진행 상황 가족에게 보내기</button>
+      <div class="share" id="sharePanel" hidden>
+        <p>아래 주소를 가족에게 보내시면, 지금까지 표시하신 내용이 그대로 열립니다. 어디에도 저장되지 않고 주소 안에만 담깁니다.</p>
+        <textarea id="shareUrl" readonly rows="2"></textarea>
+        <button class="btn" id="copyBtn">주소 복사하기</button>
+        <span class="msg" id="copyMsg" hidden>복사했습니다. 카카오톡으로 붙여넣으시면 됩니다.</span>
+      </div>
+      <button class="ghost" id="restart">처음부터 다시 선택</button>
+    </div>
+
+    <p class="tiny">
+      환자·보호자를 위해 정리한 시민 정보 자료입니다. 양산시·국민건강보험공단 등의 공식 서비스가 아닙니다.
+      제도 내용과 기한은 바뀔 수 있으니 신청 전 해당 기관에 확인해 주세요.<br>
+      2026년 12월 기준 · 다음 갱신 2027년 2월 · 정리: 양산제일병원 재활치료팀장 정용진<br>
+      문의: 보건복지상담센터 129 · 국민건강보험공단 1577-1000 · 양산시보건소 055-392-5102
+    </p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var S = {ins:null, dx:null, place:null, grade:null};
+  var KEY = 'didimdol-marks-v3', SKEY = 'didimdol-size';
+  var marks = load();
+  var mode = 'mine';
+
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch(e){} }
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---- 글자 크기 ---- */
+  function setSize(big){
+    document.documentElement.setAttribute('data-size', big ? 'big' : 'normal');
+    $('sizeNormal').setAttribute('aria-pressed', !big);
+    $('sizeBig').setAttribute('aria-pressed', big);
+    try { localStorage.setItem(SKEY, big ? 'big' : 'normal'); } catch(e){}
+  }
+  $('sizeNormal').addEventListener('click', function(){ setSize(false); });
+  $('sizeBig').addEventListener('click', function(){ setSize(true); });
+  try { setSize(localStorage.getItem(SKEY) === 'big'); } catch(e){ setSize(false); }
+
+  function nhi(s){ return s.ins==='hi' || s.ins==='ma' || s.ins==='unk'; }
+  function ma(s){ return s.ins==='ma'; }
+
+  var ITEMS = [
+    { id:'whichins', ttl:'어떤 보험으로 치료받는지 확인하기', tag:'먼저 확인',
+      desc:function(){ return '건강보험인지, 의료급여인지, 산재나 자동차보험인지에 따라 받으실 수 있는 제도가 완전히 달라집니다. 원무과에서 바로 알려드립니다. 확인하신 뒤 처음부터 다시 선택해 주세요.'; },
+      where:'입원하신 병원 원무과',
+      when:function(s){ return s.ins==='unk'; } },
+
+    { id:'ltc', ttl:'장기요양등급 신청하기', tag:'지금 바로',
+      desc:function(s){
+        var base = s.dx==='etc'
+          ? '65세 미만이시라면 먼저 "노인성 질병"에 해당하는지 확인하셔야 합니다. 뇌졸중·파킨슨병은 해당되지만 외상으로 인한 경우는 해당되지 않을 수 있습니다.'
+          : '65세 미만이어도 신청하실 수 있습니다. 판정까지 한 달쯤 걸리니 먼저 신청하셔야 방문요양·복지용구를 쓰실 수 있습니다.';
+        if(s.ins==='si' || s.ins==='ai') base += ' 산재나 자동차보험으로 치료받고 계셔도 장기요양은 따로 신청하실 수 있습니다.';
+        if(ma(s)) base += ' 의료급여 수급자는 본인부담이 면제되거나 줄어듭니다.';
+        return base;
+      },
+      who:'국민건강보험공단', tel:'1577-1000',
+      when:function(s){ return s.grade==='no'; } },
+
+    { id:'ltc-wait', ttl:'판정 결과 기다리기', tag:'기다리는 중',
+      desc:function(){ return '보통 한 달쯤 걸립니다. 지금 다시 신청하실 필요는 없습니다. 결과가 나오면 복지용구와 방문요양을 신청하실 수 있으니, 그때 다시 확인해 주세요.'; },
+      who:'국민건강보험공단', tel:'1577-1000',
+      when:function(s){ return s.grade==='wait'; } },
+
+    { id:'spec-stroke', ttl:'산정특례 적용 확인하기', tag:'지금 바로',
+      desc:function(s){
+        return ma(s)
+          ? '의료급여는 건강보험 산정특례와 다른 본인부담 경감 제도가 적용됩니다. 중증질환 등록이 필요한지 원무과에 확인하세요.'
+          : '뇌혈관질환으로 수술이나 시술을 받으시면 일정 기간 병원비 본인부담이 크게 낮아집니다. 기간이 정해져 있으니 입원 중에 원무과에 꼭 확인하세요.';
+      },
+      where:'입원하신 병원 원무과',
+      when:function(s){ return nhi(s) && s.dx==='stroke'; } },
+
+    { id:'spec-park', ttl:'희귀질환 산정특례 등록하기', tag:'지금 바로',
+      desc:function(s){
+        var base = '파킨슨병은 뇌졸중과 제도가 다릅니다. 희귀질환으로 등록하면 5년 동안 병원비 본인부담이 낮아지고, 기간이 끝나면 재등록합니다. 주치의에게 등록 서류를 요청하세요.';
+        if(ma(s)) base += ' 의료급여 수급자는 적용 방식이 다르니 원무과에 함께 물어보세요.';
+        return base;
+      },
+      where:'주치의 · 병원 원무과',
+      when:function(s){ return nhi(s) && s.dx==='park'; } },
+
+    { id:'spec-etc', ttl:'산정특례 해당되는지 묻기', tag:'지금 바로',
+      desc:function(){ return '진단명에 따라 중증질환으로 들어가기도 하고, 희귀질환으로 들어가기도 하고, 해당되지 않기도 합니다. 주치의나 원무과에 진단명을 말씀하시고 물어보세요.'; },
+      where:'주치의 · 병원 원무과',
+      when:function(s){ return nhi(s) && s.dx==='etc'; } },
+
+    { id:'disaster', ttl:'재난적의료비 해당되는지 묻기', tag:'180일 안에',
+      desc:function(s){
+        var base = '병원비가 소득에 비해 많이 나왔다면 지원받으실 수 있습니다. 입원은 퇴원한 날, 외래는 마지막으로 진료받은 날부터 <b>180일 안에</b> 신청하시면 됩니다. 아직 입원 중이시라면 병원에 미리 신청해 병원비를 먼저 내지 않는 방법도 있습니다.';
+        if(ma(s)) base += ' 의료급여 수급자도 대상이며, 지원 비율이 더 높은 편입니다.';
+        return base;
+      },
+      warn:function(s){
+        return s.place==='hosp'
+          ? '<b>요양병원 입원비와 간병비는 지원 대상에서 제외됩니다.</b> 요양병원에 계시다면, 그 전에 다니신 급성기 병원 진료비로 해당되는지 물어보세요.'
+          : '';
+      },
+      who:'국민건강보험공단', tel:'1577-1000',
+      when:function(s){ return nhi(s); } },
+
+    { id:'si-benefit', ttl:'산재 추가 급여 확인하기', tag:'지금 바로',
+      desc:function(){ return '치료비 말고도 간병급여, 장해급여, 직업재활급여, 재활보조기구 지원 등이 있습니다. 어떤 것이 해당되는지, 신청 시기가 언제인지 담당자에게 물어보세요.'; },
+      warn:function(){ return '세부 조건은 사례마다 다릅니다. <b>다니시는 병원의 산재 담당자</b>에게 꼭 함께 확인하세요.'; },
+      who:'근로복지공단', tel:'1588-0075',
+      when:function(s){ return s.ins==='si'; } },
+
+    { id:'ai-settle', ttl:'합의 전에 앞으로의 치료를 확인하기', tag:'합의 전 필수',
+      desc:function(){ return '합의금에는 앞으로 들어갈 치료비와 간병비(개호비)가 포함됩니다. 합의한 뒤에는 추가로 받기 어렵습니다. 신경계 손상은 회복에 오래 걸리니, 재활이 얼마나 더 필요한지 주치의와 담당 치료사에게 먼저 확인하세요.'; },
+      warn:function(){ return '보상 범위는 과실 비율과 사고 내용에 따라 다릅니다. <b>다니시는 병원의 자동차보험 담당자</b>와 보험사에 확인하세요.'; },
+      where:'주치의 · 담당 치료사 · 병원 자동차보험 담당자',
+      when:function(s){ return s.ins==='ai'; } },
+
+    { id:'reg', ttl:'장애인 등록 진단서 문의하기', tag:'미리 준비',
+      desc:function(){ return '보통 발병 6개월 이후에 판정합니다. 지금 하실 일은 어떤 서류가 필요한지 주치의에게 미리 물어두는 것입니다. 아래 몇 가지가 이 등록을 마쳐야 시작됩니다. 산재나 자동차보험으로 치료 중이셔도 등록하실 수 있습니다.'; },
+      where:'주치의 · 읍면동 주민센터',
+      when:function(){ return true; } },
+
+    { id:'overlap', ttl:'장기요양과 활동지원, 둘 다 되는지 묻기', tag:'미리 준비',
+      desc:function(){ return '장기요양등급과 장애인 등록은 둘 다 받으실 수 있지만, 방문요양과 활동지원은 함께 쓰는 데 제한이 있습니다. 어느 쪽이 유리한지 공단에 물어보시는 편이 좋습니다.'; },
+      who:'국민건강보험공단', tel:'1577-1000',
+      when:function(s){ return s.place!=='fac'; } },
+
+    { id:'dev-y', ttl:'복지용구 신청하기', tag:'지금 바로',
+      desc:function(s){
+        var base = '등급이 있으시니 안전손잡이·보행기·침대·휠체어를 연간 한도 안에서 저렴하게 쓰실 수 있습니다. 등급 종류에 따라 받을 수 있는 품목이 다르니 사업소에 문의하세요.';
+        if(ma(s)) base += ' 의료급여 수급자는 본인부담이 더 줄어듭니다.';
+        if(s.ins==='si') base += ' 산재는 재활보조기구 지원이 따로 있으니 산재 담당자에게도 물어보세요.';
+        return base;
+      },
+      where:'가까운 복지용구사업소',
+      when:function(s){ return s.place==='home' && s.grade==='yes'; } },
+
+    { id:'dev-n', ttl:'집에서 쓸 장비 빌리기', tag:'지금 바로',
+      desc:function(s){
+        var base = '등급이 나오기 전까지는 의료기기 대여점에서 먼저 빌리시고, 등급이 나오면 복지용구로 바꾸시면 됩니다.';
+        if(s.ins==='si') base += ' 산재는 재활보조기구 지원이 따로 있으니 산재 담당자에게 먼저 물어보세요.';
+        return base;
+      },
+      where:'의료기기 대여점',
+      when:function(s){ return s.place==='home' && s.grade!=='yes'; } },
+
+    { id:'taxi', ttl:'교통약자 콜택시 등록하기', tag:'미리 준비', pre:'장애인 등록이 필요할 수 있음',
+      desc:function(){ return '휠체어를 타시면 콜택시, 걷기는 하지만 힘드시면 바우처택시를 쓰실 수 있습니다. 대부분 장애인 등록이나 보행상 장애 확인이 먼저입니다. 등록 전이라도 가능한지 센터에 물어보세요.'; },
+      who:'양산시교통약자이동지원센터', tel:'055-381-9663',
+      when:function(s){ return s.place==='home'; } },
+
+    { id:'homesafe', ttl:'집 안전점검 하기', tag:'미리 준비', pre:'개조비 지원은 장애인 등록 후',
+      desc:function(){ return '집에서 가장 흔한 사고가 낙상입니다. 문턱·안전손잡이·욕실 매트·야간등부터 손보세요. 점검은 지금 하실 수 있고, 개조비 지원은 저소득 등록장애인 가구가 대상입니다.'; },
+      who:'양산시청 노인장애인과', tel:'055-392-2522',
+      when:function(s){ return s.place==='home'; } }
+  ];
+
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg>';
+
+  function skipDx(){ return S.ins==='si' || S.ins==='ai'; }
+  function stepsOf(){ return skipDx() ? [1,3,4,5] : [1,2,3,4,5]; }
+
+  function go(n){
+    [1,2,3,4,5].forEach(function(i){ $('s'+i).hidden = i!==n; });
+    var seq = stepsOf(), at = seq.indexOf(n), html = '';
+    for(var i=0;i<seq.length;i++) html += '<i class="dot' + (at>=0 && i<=at ? ' on' : '') + '"></i>';
+    $('steps').innerHTML = html;
+    window.scrollTo(0,0);
+  }
+
+  document.querySelectorAll('.choice').forEach(function(b){
+    b.addEventListener('click', function(){
+      S[b.dataset.k] = b.dataset.v;
+      if(b.dataset.k==='ins'){ if(skipDx()){ S.dx = null; go(3); } else go(2); }
+      else if(b.dataset.k==='dx') go(3);
+      else if(b.dataset.k==='place') go(4);
+      else { render(); go(5); }
+    });
+  });
+  document.querySelectorAll('.back[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ go(+b.dataset.go); });
+  });
+  $('back3').addEventListener('click', function(){ go(skipDx() ? 1 : 2); });
+  $('restart').addEventListener('click', function(){
+    S = {ins:null, dx:null, place:null, grade:null};
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+    go(1);
+  });
+  $('tabMine').addEventListener('click', function(){ mode='mine'; render(); });
+  $('tabAll').addEventListener('click', function(){ mode='all'; render(); });
+
+  /* ---- 진행 상황을 주소에 담기 (서버 저장 없음) ---- */
+  var I={hi:'G',ma:'U',si:'S',ai:'A',unk:'Q'}, D={stroke:'S',park:'P',etc:'E'},
+      PL={home:'H',hosp:'B',fac:'F'}, GR={yes:'Y',wait:'W',no:'N'};
+  var RI={G:'hi',U:'ma',S:'si',A:'ai',Q:'unk'}, RD={S:'stroke',P:'park',E:'etc',X:null},
+      RPL={H:'home',B:'hosp',F:'fac'}, RGR={Y:'yes',W:'wait',N:'no'};
+  var CODE_RE = new RegExp('([GUSAQ][SPEX][HBF][YWN][012]{' + ITEMS.length + '})', 'i');
+
+  function encode(){
+    if(!S.ins || !S.place || !S.grade) return '';
+    return I[S.ins] + (S.dx ? D[S.dx] : 'X') + PL[S.place] + GR[S.grade] +
+      ITEMS.map(function(it){
+        return marks[it.id]==='done' ? '1' : marks[it.id]==='na' ? '2' : '0';
+      }).join('');
+  }
+  function decode(raw){
+    var m = CODE_RE.exec(String(raw||'').trim());
+    if(!m) return false;
+    var t = m[1].toUpperCase();
+    S.ins = RI[t[0]]; S.dx = RD[t[1]]; S.place = RPL[t[2]]; S.grade = RGR[t[3]];
+    ITEMS.forEach(function(it,i){
+      var c = t[4+i];
+      if(c==='1') marks[it.id]='done';
+      else if(c==='2') marks[it.id]='na';
+      else delete marks[it.id];
+    });
+    save();
+    return true;
+  }
+  function syncHash(){
+    var t = encode();
+    if(!t) return;
+    try { history.replaceState(null, '', '#' + t); } catch(e){}
+  }
+  function shareUrl(){ return String(location.href).split('#')[0] + '#' + encode(); }
+
+  $('haveCode').addEventListener('click', function(){
+    var p = $('codePanel'); p.hidden = !p.hidden;
+    if(!p.hidden) $('codeIn').focus();
+  });
+  $('codeBtn').addEventListener('click', function(){
+    $('codeErr').hidden = true;
+    if(decode($('codeIn').value)){ render(); go(5); } else $('codeErr').hidden = false;
+  });
+  $('shareBtn').addEventListener('click', function(){
+    var p = $('sharePanel'); p.hidden = !p.hidden;
+    $('copyMsg').hidden = true;
+    if(!p.hidden) $('shareUrl').value = shareUrl();
+  });
+  $('copyBtn').addEventListener('click', function(){
+    var box = $('shareUrl'); box.value = shareUrl();
+    function ok(){ $('copyMsg').hidden = false; }
+    try { navigator.clipboard.writeText(box.value).then(ok, function(){ box.select(); }); }
+    catch(e){ box.select(); }
+  });
+
+  function build(it, active){
+    var st = marks[it.id];
+    var el = document.createElement('div');
+    el.className = 'item' + (active ? (st==='done' ? ' done' : st==='na' ? ' na' : '') : ' off');
+
+    var tags = '<span class="tag' + (it.tag==='미리 준비' ? ' later' : '') + '">' + it.tag + '</span>';
+    if(it.pre) tags += '<span class="tag pre">선행 · ' + it.pre + '</span>';
+    if(!active) tags = '<span class="tag nalab">해당 없음</span>';
+
+    var top = document.createElement('div');
+    top.className = 'itop';
+    top.innerHTML =
+      '<div class="box">' + CHECK + '<em>—</em></div>' +
+      '<div class="itxt"><div class="tags">' + tags + '</div>' +
+        '<div class="ttl">' + it.ttl + '</div>' +
+        '<div class="desc">' + it.desc(S) + '</div></div>';
+    if(active){
+      top.addEventListener('click', function(){
+        marks[it.id] = (marks[it.id]==='done') ? null : 'done';
+        if(!marks[it.id]) delete marks[it.id];
+        save(); render();
+      });
+    }
+    el.appendChild(top);
+
+    if(active){
+      var w = it.warn && it.warn(S);
+      if(w){
+        var wl = document.createElement('div');
+        wl.className = 'warnline';
+        wl.innerHTML = w;
+        el.appendChild(wl);
+      }
+      if(it.tel){
+        var a = document.createElement('a');
+        a.className = 'call';
+        a.href = 'tel:' + it.tel.replace(/-/g,'');
+        a.innerHTML = '<span>전화 ' + it.tel + '</span><span class="who">' + it.who + '</span>';
+        el.appendChild(a);
+      } else if(it.where){
+        var wh = document.createElement('div');
+        wh.className = 'where';
+        wh.textContent = it.where;
+        el.appendChild(wh);
+      }
+      var nl = document.createElement('div');
+      nl.className = 'naline';
+      var nb = document.createElement('button');
+      nb.textContent = (st==='na') ? '해당 없음으로 표시함 — 되돌리기' : '저는 해당 없습니다';
+      nb.addEventListener('click', function(){
+        marks[it.id] = (marks[it.id]==='na') ? null : 'na';
+        if(!marks[it.id]) delete marks[it.id];
+        save(); render();
+      });
+      nl.appendChild(nb);
+      el.appendChild(nl);
+    }
+    return el;
+  }
+
+  function addNote(list, html){
+    var n = document.createElement('div');
+    n.className = 'note';
+    n.innerHTML = html;
+    list.appendChild(n);
+  }
+
+  function render(){
+    var mine = ITEMS.filter(function(it){ return it.when(S); });
+    var others = ITEMS.filter(function(it){ return !it.when(S); });
+    var list = $('list');
+    list.textContent = '';
+
+    mine.forEach(function(it){ list.appendChild(build(it, true)); });
+
+    if(S.ins==='si' || S.ins==='ai'){
+      addNote(list, '<b>' + (S.ins==='si' ? '산재보험' : '자동차보험') + '으로 치료받고 계시면</b><br>' +
+        '산정특례·본인부담상한제·재난적의료비는 건강보험 진료에 적용되는 제도라 해당되지 않습니다. ' +
+        '대신 ' + (S.ins==='si' ? '산재보험의 요양급여와 간병급여' : '자동차보험의 치료비와 개호비') + '로 처리됩니다. ' +
+        '자세한 범위는 <b>다니시는 병원의 ' + (S.ins==='si' ? '산재' : '자동차보험') + ' 담당자</b>에게 문의하세요.');
+    }
+    if(S.place === 'hosp' || S.place === 'fac'){
+      addNote(list, S.place === 'hosp'
+        ? '<b>병원에 계시는 동안 알아두실 점</b><br>장기요양등급은 미리 받아두시되, 방문요양·주간보호·복지용구는 <b>퇴원하신 뒤부터</b> 이용하실 수 있습니다. 집으로 가실 때가 되면 교통편과 집 안전점검을 다시 확인해 주세요.'
+        : '<b>시설에 계시는 동안 알아두실 점</b><br>시설급여를 받는 동안에는 방문요양·주간보호·복지용구를 함께 쓰실 수 없습니다. 집으로 모시게 되면 재가급여로 바꾸실 수 있으니 공단에 문의하세요.');
+    }
+
+    if(mode === 'all' && others.length){
+      addNote(list, '<b>아래는 지금 상황에서는 해당되지 않는 항목입니다.</b><br>상황이 바뀌면 다시 보실 수 있도록 함께 보여드립니다.');
+      others.forEach(function(it){ list.appendChild(build(it, false)); });
+    }
+
+    var total = mine.length;
+    var dn = mine.filter(function(it){ return marks[it.id]==='done'; }).length;
+    var na = mine.filter(function(it){ return marks[it.id]==='na'; }).length;
+    var left = total - dn - na;
+
+    var insLab = {hi:'건강보험', ma:'의료급여', si:'산재보험', ai:'자동차보험', unk:'보험 확인 필요'}[S.ins];
+    var dxLab = S.dx ? {stroke:'뇌졸중', park:'파킨슨병', etc:'그 밖의 신경계 질환'}[S.dx] : null;
+    var plLab = {home:'집', hosp:'병원', fac:'요양원 등 시설'}[S.place];
+    var grLab = {yes:'등급 있음', wait:'판정 대기 중', no:'등급 없음'}[S.grade];
+
+    $('rtitle').textContent = '지금 확인하실 것 ' + total + '가지';
+    $('rsub').textContent = [insLab, dxLab, plLab, grLab].filter(Boolean).join(' · ');
+    $('cnt').textContent = '완료 ' + dn + ' · 해당없음 ' + na + ' · 남음 ' + left;
+    $('hint').textContent = left ? '하나씩 전화만 하시면 됩니다' : '';
+    $('barfill').style.width = (total ? ((dn+na)/total*100) : 0) + '%';
+    $('banner').hidden = !(total && left === 0);
+    $('tabMine').setAttribute('aria-pressed', mode==='mine');
+    $('tabAll').setAttribute('aria-pressed', mode==='all');
+    if(!$('sharePanel').hidden) $('shareUrl').value = shareUrl();
+    syncHash();
+  }
+
+  if(decode(location.hash)){ render(); go(5); } else { go(1); }
+})();
+</script>
+</body>
+</html>
