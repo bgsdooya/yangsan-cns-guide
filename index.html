@@ -55,9 +55,10 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{font-size:var(--base)}
 body{
   background:var(--bg);color:var(--fg);
-  font-family:var(--font);font-size:var(--base);line-height:1.55;
+  font-family:var(--font);font-size:1rem;line-height:1.55;
   -webkit-text-size-adjust:100%;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -147,7 +148,11 @@ img{max-width:100%}
 .tag.pre{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .tag.nalab{background:var(--line);color:var(--muted)}
 
-.warnline{border-top:1px solid var(--line);background:var(--warn-soft);padding:13px 18px;font-size:.84rem;color:var(--warn);line-height:1.5}
+.warnline{
+  border-top:1px solid var(--line);border-left:5px solid var(--warn);
+  background:var(--warn-soft);padding:14px 18px;
+  font-size:.86rem;color:var(--warn);line-height:1.55;font-weight:500;
+}
 .item.done .warnline,.item.na .warnline,.item.off .warnline{display:none}
 
 .call{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:14px 18px;text-decoration:none;color:var(--accent);font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
@@ -468,13 +473,28 @@ img{max-width:100%}
   function skipDx(){ return S.ins==='si' || S.ins==='ai'; }
   function stepsOf(){ return skipDx() ? [1,3,4,5] : [1,2,3,4,5]; }
 
-  function go(n){
+  function show(n){
     [1,2,3,4,5].forEach(function(i){ $('s'+i).hidden = i!==n; });
     var seq = stepsOf(), at = seq.indexOf(n), html = '';
     for(var i=0;i<seq.length;i++) html += '<i class="dot' + (at>=0 && i<=at ? ' on' : '') + '"></i>';
     $('steps').innerHTML = html;
     window.scrollTo(0,0);
   }
+  /* 휴대폰 뒤로가기로 앞 질문으로 돌아가기 */
+  function stateOf(n){
+    return { step:n, s:{ ins:S.ins, dx:S.dx, place:S.place, grade:S.grade } };
+  }
+  function go(n){
+    show(n);
+    try { history.pushState(stateOf(n), ''); } catch(e){}
+  }
+  window.addEventListener('popstate', function(e){
+    var st = e.state;
+    if(!st || !st.step) return;
+    if(st.s){ S.ins = st.s.ins; S.dx = st.s.dx; S.place = st.s.place; S.grade = st.s.grade; }
+    if(st.step === 5) render();
+    show(st.step);
+  });
 
   document.querySelectorAll('.choice').forEach(function(b){
     b.addEventListener('click', function(){
@@ -491,8 +511,8 @@ img{max-width:100%}
   $('back3').addEventListener('click', function(){ go(skipDx() ? 1 : 2); });
   $('restart').addEventListener('click', function(){
     S = {ins:null, dx:null, place:null, grade:null};
-    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
-    go(1);
+    show(1);
+    try { history.replaceState(stateOf(1), '', location.pathname + location.search); } catch(e){}
   });
   $('tabMine').addEventListener('click', function(){ mode='mine'; render(); });
   $('tabAll').addEventListener('click', function(){ mode='all'; render(); });
@@ -528,7 +548,7 @@ img{max-width:100%}
   function syncHash(){
     var t = encode();
     if(!t) return;
-    try { history.replaceState(null, '', '#' + t); } catch(e){}
+    try { history.replaceState(history.state || stateOf(5), '', '#' + t); } catch(e){}
   }
   function shareUrl(){ return String(location.href).split('#')[0] + '#' + encode(); }
 
@@ -666,7 +686,8 @@ img{max-width:100%}
     syncHash();
   }
 
-  if(decode(location.hash)){ render(); go(5); } else { go(1); }
+  if(decode(location.hash)){ render(); show(5); } else { show(1); }
+  try { history.replaceState(stateOf(S.grade ? 5 : 1), ''); } catch(e){}
 })();
 </script>
 </body>
