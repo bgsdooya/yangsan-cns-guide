@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko" data-fs="normal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#c24a1f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="양산재활디딤돌">
+<title>양산 재활귀가 디딤돌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --primary: #c24a1f;
+    --primary-light: #e67a3e;
+    --primary-dark: #8c3216;
+    --accent: #f0a93c;
+    --accent-light: #ffc96b;
+    --mint: #0ea5a0;
+    --mint-light: #e3f7f5;
+    --bg: #fdf3ea;
+    --white: #ffffff;
+    --gray-100: #fbf8f5;
+    --gray-200: #f1e8e0;
+    --gray-300: #ddccbe;
+    --gray-700: #6b5847;
+    --text: #3a2c1f;
+    --radius: 18px;
+    --shadow: 0 6px 24px rgba(140,50,22,0.14);
+    --fs-base: 18px;
+  }
+  html[data-fs="large"] { --fs-base: 21px; }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html { font-size: var(--fs-base); }
+  html, body { max-width:100%; overflow-x:hidden; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: linear-gradient(180deg, #fff8ef 0%, #fdeee0 45%, #fbe3cf 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 40px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .app-header {
+    background: var(--white);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(194,74,31,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-header .brand { display:flex; align-items:center; gap:7px; font-weight:800; color:var(--primary-dark); font-size:0.92rem; min-width:0; flex-shrink:1; }
+  .app-header .brand .dot { width:10px; height:10px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+
+  .fs-toggle { display:flex; gap:6px; flex-shrink:0; }
+  .fs-btn {
+    min-height:44px; min-width:44px;
+    border:2px solid var(--gray-300);
+    background:var(--white);
+    border-radius:10px;
+    font-weight:700;
+    color:var(--gray-700);
+  }
+  .fs-btn.active { border-color:var(--primary); color:var(--primary); background:#fdece0; }
+
+  .content { max-width: 560px; margin: 0 auto; padding: 20px 16px; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    color: white;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(140,50,22,0.28);
+  }
+  .hero h1 { font-size: 1.4rem; font-weight:800; margin-bottom:8px; line-height:1.45; letter-spacing:-0.2px; }
+  .hero p { font-size: 0.95rem; opacity:0.92; }
+
+  .disclaimer {
+    background:#fff8e6;
+    border:2px solid #f0c869;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    color:#7a5a10;
+  }
+  .disclaimer b { display:block; margin-bottom:4px; color:#8a4b00; }
+
+  .section-title {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    padding: 9px 18px;
+    border-radius: 999px;
+    margin: 30px 0 10px;
+    box-shadow: 0 6px 16px rgba(194,74,31,0.28);
+    scroll-margin-top: 78px;
+  }
+  .section-title .n { color:#ffe9c9; }
+  .section-sub { font-size:0.88rem; color:var(--gray-700); margin: 4px 0 14px 6px; }
+
+  .path-fork { background:var(--white); border-radius:var(--radius); padding:16px; margin-bottom:16px; box-shadow:var(--shadow); text-align:center; }
+  .path-fork p { font-weight:800; font-size:1rem; color:var(--text); margin-bottom:10px; }
+  .path-fork-btns { display:flex; gap:10px; }
+  .path-btn {
+    flex:1; min-height:54px; border:2px solid var(--gray-200); border-radius:14px;
+    background:var(--gray-100); font-weight:700; font-size:0.9rem; color:var(--text);
+    font-family:inherit; line-height:1.35; padding:6px 8px;
+  }
+  .path-btn.selected { border-color:var(--primary); background:#fdece0; color:var(--primary-dark); }
+
+  .quick-nav { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:18px; }
+  .nav-item {
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    min-height:76px; background:var(--white); border:none; border-radius:16px;
+    font-weight:700; font-size:0.8rem; color:var(--text); box-shadow:var(--shadow); font-family:inherit;
+    transition: transform .12s ease;
+  }
+  .nav-item:active { transform: scale(0.96); }
+  .nav-item .ic {
+    font-size:1.15rem; width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    box-shadow: 0 4px 10px rgba(194,74,31,0.3);
+  }
+  .nav-item .ic svg, .tel-btn .phone-ic svg { display:block; }
+  .nav-item.emergency {
+    grid-column: span 3; flex-direction:row; gap:10px;
+    background: linear-gradient(135deg, #fff1ec, #ffe2d6); color:#c0392b; font-size:1rem; min-height:58px;
+    box-shadow: 0 6px 16px rgba(231,76,60,0.18);
+  }
+  .nav-item.emergency .ic {
+    font-size:1.1rem; width:32px; height:32px;
+    background: linear-gradient(135deg, var(--accent), #e74c3c);
+    box-shadow: 0 4px 10px rgba(231,76,60,0.35);
+  }
+
+  .emergency-card {
+    background: var(--white);
+    border: 3px solid #e74c3c;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .emergency-card p { margin-bottom:10px; font-size:0.95rem; color:var(--gray-700); }
+  .fast-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; margin:10px 0; }
+  .fast-item { background:#fdecea; border-radius:10px; padding:10px; text-align:center; }
+  .fast-item b { display:block; font-size:1.4rem; color:#c0392b; margin-bottom:4px; }
+  .fast-item span { font-size:0.8rem; color:var(--gray-700); line-height:1.3; display:block; }
+  .source-note { font-size:0.76rem; color:var(--gray-700); margin-top:12px; }
+  .verify-note { display:block; font-size:0.74rem; color:var(--gray-700); opacity:0.7; margin-top:10px; }
+  .official-link { display:inline-block; font-size:0.85rem; color:var(--primary); text-decoration:underline; margin-top:8px; font-weight:600; }
+
+  details.card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border-left: 5px solid var(--gray-200);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow .15s ease;
+  }
+  details.card:has(.badge.high) { border-left-color: #e74c3c; }
+  details.card:has(.badge.low) { border-left-color: var(--accent); }
+  details.card[open] { box-shadow: 0 10px 28px rgba(140,50,22,0.16); }
+  details.card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-weight:700;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  details.card > summary::-webkit-details-marker { display:none; }
+  .summary-title { display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; flex:1; min-width:0; }
+  .badge { display:inline-block; flex-basis:100%; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:20px; white-space:nowrap; width:fit-content; }
+  .badge.high { background:#fdecea; color:#c0392b; }
+  .badge.low { background:#fff4e0; color:#8a5a00; }
+  details.card > summary .arrow { transition: transform .2s; color:var(--primary); font-size:1.2rem; flex-shrink:0; }
+  details.card[open] > summary .arrow { transform: rotate(90deg); }
+  .card-body { padding: 0 18px 18px; font-size: 0.95rem; color: var(--gray-700); }
+  .card-body p { margin-bottom: 10px; }
+  .card-body ul { margin: 0 0 10px 18px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body .label { display:inline-block; background:var(--gray-200); color:var(--primary-dark); font-weight:700; font-size:0.82rem; padding:2px 8px; border-radius:8px; margin-right:6px; }
+
+  .tel-btn {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    min-height:48px;
+    padding: 8px 12px;
+    text-align:center;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    box-shadow: 0 4px 12px rgba(194,74,31,0.28);
+    color: white;
+    text-decoration:none;
+    border-radius: 12px;
+    font-weight:700;
+    font-size: 1rem;
+    margin-top: 8px;
+    transition: transform .12s ease;
+  }
+  .tel-btn .num { display:block; font-size:1.08rem; font-weight:800; letter-spacing:0.3px; }
+  .tel-btn .lbl { display:block; font-size:0.88rem; font-weight:600; opacity:0.95; }
+  .tel-btn.secondary { background: linear-gradient(135deg, var(--accent), var(--accent-light)); color:#4a2f08; box-shadow: 0 4px 12px rgba(240,169,60,0.35); }
+  .tel-btn.naver { background: linear-gradient(135deg, #03c75a, #12e06b); color:#fff; box-shadow: 0 4px 12px rgba(3,199,90,0.35); flex-direction:row; gap:8px; }
+  .tel-btn.kakao { background: linear-gradient(135deg, #fee500, #ffe94d); color:#3c1e1e; box-shadow: 0 4px 12px rgba(254,229,0,0.4); flex-direction:row; gap:8px; }
+  .maplogo { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:7px; font-weight:900; font-size:0.8rem; flex-shrink:0; }
+  .tel-btn.naver .maplogo { background:#fff; color:#03c75a; }
+  .tel-btn.kakao .maplogo { background:#3c1e1e; color:#fee500; }
+  .tel-btn:active { transform: scale(0.97); }
+
+  .tip {
+    background: var(--mint-light);
+    border-left:4px solid var(--mint);
+    color:#0b6b64;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin-top:10px;
+  }
+  .warn {
+    background:#fdecea;
+    border-left:4px solid #e74c3c;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin-top:10px;
+  }
+
+  table.compare { width:100%; border-collapse:collapse; margin-top:6px; font-size:0.88rem; }
+  table.compare th, table.compare td { border:1px solid var(--gray-300); padding:8px 6px; text-align:left; }
+  table.compare th { background:var(--gray-100); color:var(--primary-dark); }
+
+  .footer-note {
+    text-align:center;
+    font-size:0.82rem;
+    color: var(--gray-700);
+    margin-top: 30px;
+    line-height:1.8;
+  }
+
+  .print-btn {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; min-height:50px; margin-bottom:16px;
+    background:var(--white); border:2px solid var(--primary); border-radius:14px;
+    color:var(--primary-dark); font-weight:700; font-size:0.95rem; font-family:inherit;
+  }
+  .print-btn:active { transform: scale(0.98); }
+
+  @media print {
+    body { background:#fff !important; }
+    .app-header, .fs-toggle, .path-fork, .quick-nav, .print-btn, .tel-btn.naver, .tel-btn.kakao,
+    details.card > summary .arrow { display:none !important; }
+    details:not([open]) > *:not(summary) { display:block !important; }
+    details.card > summary { cursor:default; }
+    .hero { background:#fff !important; color:var(--text) !important; box-shadow:none !important; border:2px solid var(--gray-300); }
+    .emergency-card { break-inside:avoid; }
+    details.card { break-inside:avoid; box-shadow:none !important; border:1px solid var(--gray-300); }
+    a[href^="http"]::after { content:" (" attr(href) ")"; font-size:0.7rem; color:#666; }
+  }
+</style>
+</head>
+<body>
+  <div class="app-header">
+    <div class="brand"><span class="dot"></span>양산 재활귀가 디딤돌</div>
+    <div class="fs-toggle">
+      <button class="fs-btn active" id="fs-normal" onclick="setFs('normal')" style="font-size:15px;">가</button>
+      <button class="fs-btn" id="fs-large" onclick="setFs('large')" style="font-size:18px;">가+</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="hero">
+      <h1>갑작스러운 병으로 몸도 마음도<br>힘드신 분들의 디딤돌이 되어드립니다.</h1>
+      <p>뇌졸중, 파킨슨병 등 신경계 질환으로 몸이 불편해지신 분들이 집으로 돌아가시거나 다른 병원(요양병원 포함)을 고려하실 때 실제로 도움이 되는 이동수단, 지원제도, 장비 구하는 곳, 병원 안내, 지역 자원을 한곳에 모았습니다.</p>
+    </div>
+
+    <div class="path-fork">
+      <p>퇴원 후 어디로 가세요?</p>
+      <div class="path-fork-btns">
+        <button class="path-btn selected" id="path-home" onclick="choosePath('home')">🏠 집으로</button>
+        <button class="path-btn" id="path-transfer" onclick="choosePath('transfer')">🏥 재활병원·요양병원으로</button>
+      </div>
+    </div>
+
+    <div class="quick-nav">
+      <button class="nav-item emergency" onclick="goTo('emergency')"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3.5 22 20H2L12 3.5Z" fill="#fff"/><rect x="11" y="9.5" width="2" height="5.3" rx="1" fill="#e74c3c"/><circle cx="12" cy="16.8" r="1.15" fill="#e74c3c"/></svg></span>지금 응급 증상인가요?</button>
+      <button class="nav-item" onclick="goTo('transport')"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 16.5V12a1 1 0 0 1 .3-.7l1.4-1.4L7.8 7A2 2 0 0 1 9.7 5.5h4.6A2 2 0 0 1 16.2 7l1.1 2.9 1.4 1.4a1 1 0 0 1 .3.7v4.5a1 1 0 0 1-1 1h-.5a1 1 0 0 1-1-1V16H6.5v.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" fill="#fff"/><circle cx="7.5" cy="15.7" r="1.4" fill="#8c3216"/><circle cx="16.5" cy="15.7" r="1.4" fill="#8c3216"/></svg></span>이동수단</button>
+      <button class="nav-item" onclick="goTo('benefits')"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#fff"/><text x="12" y="16.3" font-size="11" font-weight="800" text-anchor="middle" fill="#8c3216">₩</text></svg></span>지원제도</button>
+      <button class="nav-item" onclick="goTo('ltc')"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4.5 4 11v8a1 1 0 0 0 1 1h4.5v-5.5h5V20H19a1 1 0 0 0 1-1v-8L12 4.5Z" fill="#fff"/></svg></span>돌봄센터</button>
+      <button class="nav-item" onclick="goTo('equipment')"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 18v-7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1h4v-1a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v7h-2v-2H5v2H3Z" fill="#fff"/><circle cx="7" cy="10.5" r="1.3" fill="#8c3216"/></svg></span>장비 준비</button>
+      <button class="nav-item" onclick="goTo('rehab')"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#fff"/><rect x="10.6" y="6.5" width="2.8" height="11" rx="1" fill="#8c3216"/><rect x="6.5" y="10.6" width="11" height="2.8" rx="1" fill="#8c3216"/></svg></span>재활자원</button>
+      <button class="nav-item" onclick="goTo('checklist')"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M8 12.3l2.6 2.6L16 9.3" stroke="#8c3216" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>집 점검</button>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9V3h12v6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="9" width="16" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="14" width="10" height="7" fill="currentColor"/></svg>
+      이 페이지 인쇄하기
+    </button>
+
+    <div class="disclaimer">
+      <b>안내 말씀</b>
+      이 페이지는 환자·보호자분들의 이해를 돕기 위해 정리한 시민 정보 자료이며, 양산시·건강보험공단 등의 공식 서비스가 아닙니다.<br>
+      제도 내용·연락처·금액 기준은 바뀔 수 있으니, 신청 전 반드시 해당 기관에 전화로 다시 확인해 주세요. (2026년 9월 기준)
+    </div>
+
+
+
+    <div class="section-title" id="transport"><span class="n">①</span>이동수단 — 콜택시·바우처택시</div>
+
+    <details class="card" open>
+      <summary><span class="summary-title">휠체어를 타신다면 <b>교통약자 콜택시</b><span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>휠체어를 이용하시는 장애인 등 교통약자</p>
+        <p><span class="label">운영</span>24시간 이용 가능</p>
+        <p><span class="label">요금</span>양산시 관내 1회 2,000원</p>
+        <p><span class="label">신청</span>전화로 미리 예약하시면 차량이 집 앞까지 옵니다.</p>
+        <a class="tel-btn" href="tel:055-381-9663"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산시교통약자이동지원센터</span><span class="num">055-381-9663</span></a>
+        <a class="tel-btn secondary" href="tel:1566-4488"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>경남광역이동지원센터</span><span class="num">1566-4488</span></a>
+        <span class="verify-note">최종확인: 2026-09 (요금·조례는 바뀔 수 있어 센터에 재확인)</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title">걷기는 하시지만 힘드시다면 <b>바우처택시</b><span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>휠체어는 아니지만 보행이 어려운 교통약자 (양산시 거주)</p>
+        <p><span class="label">운영</span>오전 6시 ~ 오후 10시</p>
+        <p><span class="label">요금</span>실제 택시요금이 얼마든 이용자는 <b>2,000원 정액만 부담</b>, 나머지 차액은 양산시가 지원</p>
+        <p><span class="label">한도</span>1일 편도 4회, 월 최대 10만원까지 지원</p>
+        <a class="tel-btn" href="tel:055-381-9663"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>신청·문의</span><span class="num">055-381-9663</span></a>
+        <div class="tip">💡 병원 진료·재활치료 갈 때도 이용하실 수 있습니다. 예약은 하루 전에 하시는 게 안전합니다.</div>
+        <span class="verify-note">최종확인: 2026-09 (요금·조례는 바뀔 수 있어 센터에 재확인)</span>
+      </div>
+    </details>
+
+    <div class="section-title" id="benefits"><span class="n">②</span>몰라서 못 받는 지원제도</div>
+    <div class="section-sub">사회복지사도 다 알기 어려운 제도가 많습니다. 하나씩 눌러서 확인해보세요.</div>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>장애인 등록</b> — 모든 지원의 출발점<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>뇌졸중 등으로 마비·기능장애가 남아 있는 경우<br>(증상이 고정된 후, 보통 발병 6개월~1년 이후 주치의 판단)</p>
+        <p><span class="label">신청</span>주소지 읍·면·동 주민센터 방문 (정부24 온라인 신청도 가능)</p>
+        <p><span class="label">서류</span>병원에서 발급받는 장애정도 심사용 진단서, 검사자료</p>
+        <div class="tip">💡 장애인 등록이 되어야 아래 활동지원·전기요금 할인·자동차 세금감면 등 대부분의 지원을 받을 수 있습니다. 담당 치료사·주치의에게 진단서 발급을 먼저 문의하세요.</div>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>노인장기요양보험</b> — 65세 미만도 가능<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>65세 미만이어도 뇌졸중(뇌혈관질환) 등으로 6개월 이상 혼자 일상생활이 어려우면 신청 가능</p>
+        <p><span class="label">받을 수 있는 것</span>방문요양·방문목욕, 복지용구(휠체어·침대 등) 대여·구입 지원, 요양시설 이용</p>
+        <p><span class="label">신청</span>65세 미만은 인터넷 최초신청 불가 — 공단 지사 방문·우편·팩스로 신청 (진단서 첨부)</p>
+        <a class="tel-btn" href="tel:1577-1000"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>국민건강보험공단</span><span class="num">1577-1000</span></a>
+        <div class="tip">💡 등급을 받으면 ③ 재가요양센터 찾기, ④ 장비 준비하기 섹션에서 바로 활용하실 수 있습니다.</div>
+        <a class="official-link" href="https://www.longtermcare.or.kr/" target="_blank" rel="noopener">📋 자세히 보기 (국민건강보험공단 장기요양보험)</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>가족요양비</b> — 직접 돌봐도 현금 지원<span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>장기요양 등급자를 시설·재가서비스 이용이 어려운 특별한 사유(치매 이상행동 등)로 가족이 직접 돌보는 경우</p>
+        <p><span class="label">혜택</span>요양보호사 자격이 없어도 <b>월 22~24만원 수준</b> 현금 지급 (매년 조정되니 정확한 금액은 공단에 확인)</p>
+        <p><span class="label">신청</span>국민건강보험공단에 문의 — 담당자 방문조사 후 결정</p>
+        <a class="tel-btn" href="tel:1577-1000"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>국민건강보험공단</span><span class="num">1577-1000</span></a>
+        <span class="verify-note">최종확인: 2026-09 (출처마다 금액이 달라 공단 확인 필요)</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>재난적의료비 지원</b> — 병원비 최대 절반 이상 돌려받기<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>낸 의료비가 가구 연소득의 10%를 넘는 경우. 소득 기준중위소득 100% 이하 + <b>가구 재산 합산 7억원 이하</b></p>
+        <p><span class="label">혜택</span>소득 구간별로 본인부담 의료비의 50~80%를, <b>연간 5천만원까지</b> 지원</p>
+        <p><span class="label">신청</span>최종진료일(입원이면 퇴원일) 다음날부터 180일 이내 국민건강보험공단 지사 방문</p>
+        <div class="tip">💡 <b>퇴원 전에도 신청할 수 있습니다.</b> 병원에 직접 지급을 신청하면 병원비를 먼저 내지 않고 처리할 수 있는데, 신청 기한은 일반 대상자는 퇴원 7일 전까지, 기초수급자 등 저소득층은 퇴원 3일 전까지입니다. 입원 중 사회복지팀에 미리 문의해보세요.</div>
+        <a class="tel-btn" href="tel:1577-1000"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>국민건강보험공단</span><span class="num">1577-1000</span></a>
+        <div class="tip">💡 입원비가 많이 나왔다면 본인부담상한제와 같이 꼭 확인해보세요. 둘 다 모르고 못 받는 분이 많습니다.</div>
+        <a class="official-link" href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0222.html" target="_blank" rel="noopener">📋 자세히 보기 (국민건강보험공단)</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>장애인 활동지원서비스</b> — 돌봄 인력 지원<span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>만 6~64세 등록장애인 (소득과 무관하게 신청 가능)</p>
+        <p><span class="label">받을 수 있는 것</span>활동지원사가 집에 방문해 식사·이동·외출을 도와줌</p>
+        <p><span class="label">신청</span>읍·면·동 주민센터 접수 → 국민연금공단 방문조사 → 등급 결정</p>
+        <a class="tel-btn" href="tel:1355"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>국민연금공단</span><span class="num">1355</span></a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>산정특례</b> — 병원비 본인부담 5%로<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>뇌졸중(뇌혈관질환)으로 입원·수술을 받는 경우</p>
+        <p><span class="label">혜택</span>입원일(또는 수술·시술일)로부터 최대 30일간 진료비 본인부담률이 5%로 낮아짐</p>
+        <p><span class="label">신청</span>따로 신청할 필요 없이 병원에서 청구할 때 자동 적용되는 경우가 많습니다. 입원 중 담당 원무과·사회복지팀에 "산정특례 적용됐는지" 확인해 보세요.</p>
+        <a class="official-link" href="https://www.nhis.or.kr/static/html/wbma/c/wbmac0215.html" target="_blank" rel="noopener">📋 자세히 보기 (국민건강보험공단)</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>본인부담상한제</b> — 낸 병원비 돌려받기<span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">내용</span>1년간 낸 건강보험 본인부담금이 소득분위별 상한액을 넘으면, 넘은 금액을 공단이 돌려줍니다</p>
+        <p><span class="label">신청</span>공단이 대상자에게 환급 안내문을 보내줍니다. 안내문 받은 날로부터 3년 이내 신청하면 됩니다</p>
+        <p><span class="label">확인 방법</span>국민건강보험공단 홈페이지·The건강보험 앱에서 조회 가능</p>
+        <a class="tel-btn" href="tel:1577-1000"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>국민건강보험공단</span><span class="num">1577-1000</span></a>
+        <div class="tip">💡 장기간 입원·재활치료를 받으셨다면 꼭 확인해보세요. 모르고 안 받는 분이 많습니다.</div>
+        <a class="official-link" href="https://www.nhis.or.kr/nhis/minwon/minwonServiceBoard.do?mode=view&amp;articleNo=10945830" target="_blank" rel="noopener">📋 자세히 보기 (조회/신청)</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>전기요금 할인</b> — 중증장애인 월 최대 2만원<span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>장애 정도가 심한(중증) 등록장애인</p>
+        <p><span class="label">혜택</span>월 최대 16,000원 할인 (여름철 6~8월은 최대 20,000원)</p>
+        <p><span class="label">신청</span>한전ON(온라인), 주민센터, 한전 고객센터 국번없이 123</p>
+        <p><span class="label">서류</span>장애인등록증(복지카드), 최근 전기요금 영수증</p>
+        <a class="official-link" href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=916&amp;ccfNo=4&amp;cciNo=2&amp;cnpClsNo=2" target="_blank" rel="noopener">📋 자세히 보기 (찾기쉬운 생활법령정보)</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>자동차 세금 감면</b> — 취득세·자동차세 면제<span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>장애 정도가 심한(1~3급 수준) 등록장애인 명의 차량 (배우자·직계존비속 공동명의 포함), 배기량 2천cc 이하 승용차 등 1대</p>
+        <p><span class="label">혜택</span>취득세·자동차세 면제, LPG 차량 사용 가능</p>
+        <p><span class="label">신청</span>시·군·구청(차량등록 담당)에 장애인등록증·자동차등록증 지참하여 신청</p>
+        <a class="official-link" href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/131200000004" target="_blank" rel="noopener">📋 자세히 보기 (정부24)</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>주택 개조 지원</b> — 손잡이·경사로·화장실 개조비<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">대상</span>저소득(기준 중위소득 이하) 등록장애인 가구</p>
+        <p><span class="label">혜택</span>가구당 최대 약 380만원까지 안전손잡이·경사로 설치, 화장실 개조, 출입문 문턱 제거 등 지원 (지자체·연도별로 한도가 달라질 수 있음)</p>
+        <p><span class="label">신청</span>양산시청 노인장애인과에 대상 여부 문의</p>
+        <a class="tel-btn" href="tel:055-392-2522"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산시청 노인장애인과</span><span class="num">055-392-2522</span></a>
+        <span class="verify-note">최종확인: 2026-09 (한도는 연도·지자체별로 바뀔 수 있어 재확인)</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>통신비 할인</b> — 이동전화 요금 감면<span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>등록장애인은 이동통신 3사(SKT·KT·LGU+) 대리점이나 고객센터를 통해 요금 감면을 신청할 수 있습니다. 감면율과 조건은 통신사·요금제마다 다르니 다니시는 통신사 대리점에 장애인등록증을 가지고 문의하세요.</p>
+      </div>
+    </details>
+
+    <div class="section-title" id="ltc"><span class="n">③</span>재가요양센터·주간보호센터 찾기</div>
+    <div class="section-sub">장기요양 등급을 받으면 계약해서 방문요양·방문목욕·주간보호 서비스를 받을 수 있습니다</div>
+
+    <details class="card" open>
+      <summary><span class="summary-title">재가요양센터, 어떻게 찾나요?<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>집에서 가깝고 평가등급이 좋은 곳을 고르는 게 좋습니다. 계약 전에 장기요양인정서·표준장기요양이용계획서를 준비해 두세요.</p>
+        <a class="tel-btn naver" href="https://map.naver.com/p/search/양산시 재가요양센터" target="_blank" rel="noopener"><span class="maplogo">N</span>네이버지도에서 찾기</a>
+        <a class="tel-btn kakao" href="https://map.kakao.com/?q=양산시 재가요양센터" target="_blank" rel="noopener"><span class="maplogo">K</span>카카오맵에서 찾기</a>
+        <a class="tel-btn secondary" href="https://www.longtermcare.or.kr/" target="_blank" rel="noopener">📋 국민건강보험공단 공식 기관 찾기 (평가등급 확인)</a>
+        <div class="tip">💡 공식 사이트 접속 후 "검색서비스 → 장기요양기관 찾기"에서 지역을 양산시로, 급여종류를 방문요양으로 선택하면 평가등급까지 확인할 수 있습니다.</div>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title">낮 동안만 맡기고 싶다면 <b>주간보호센터(데이케어)</b><span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>하루 8~10시간 시설에서 인지·신체활동 프로그램, 식사, 투약 관리를 받을 수 있습니다. 보호자가 낮 시간 동안 쉬거나 일할 수 있어 많이 이용합니다.</p>
+        <p><span class="label">이용</span>장기요양 재가급여 한도 내에서 이용 (본인부담 발생)</p>
+        <a class="tel-btn naver" href="https://map.naver.com/p/search/양산시 주간보호센터" target="_blank" rel="noopener"><span class="maplogo">N</span>네이버지도에서 찾기</a>
+        <a class="tel-btn kakao" href="https://map.kakao.com/?q=양산시 주간보호센터" target="_blank" rel="noopener"><span class="maplogo">K</span>카카오맵에서 찾기</a>
+        <div class="tip">💡 낮 시간 돌봄을 병행하기 어려우시다면, 재가요양센터(방문형)보다 주간보호센터(시설형)가 더 도움이 될 수 있습니다.</div>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <div class="section-title" id="equipment"><span class="n">④</span>퇴원 전 꼭 필요한 장비 준비하기</div>
+    <div class="section-sub">손잡이, 환자용 침대, 보행보조기구 — 어디서 구하나요?</div>
+
+    <details class="card" open>
+      <summary><span class="summary-title">장기요양 등급이 있다면 <b>복지용구 급여</b>로<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">한도</span>연간 160만원까지 (공단부담금+본인부담금 합산), 본인부담은 일반 15% / 감경대상 6~9% / 기초수급자 0%</p>
+        <table class="compare">
+          <tr><th>대여 품목 (빌려서 사용)</th><th>구입 품목 (사서 사용)</th></tr>
+          <tr><td>전동·수동 침대<br>수동휠체어<br>욕창예방매트리스<br>이동욕조</td><td><b>안전손잡이</b><br><b>성인용 보행기</b><br>지팡이<br>미끄럼방지매트<br>이동변기·목욕의자</td></tr>
+        </table>
+        <p style="margin-top:10px;"><span class="label">신청</span>가까운 "복지용구사업소"에 장기요양 급여확인서를 가지고 방문·계약하면 본인부담금만 내고 이용 가능합니다.</p>
+        <a class="tel-btn naver" href="https://map.naver.com/p/search/양산시 복지용구사업소" target="_blank" rel="noopener"><span class="maplogo">N</span>네이버지도에서 복지용구사업소 찾기</a>
+        <a class="tel-btn kakao" href="https://map.kakao.com/?q=양산시 복지용구사업소" target="_blank" rel="noopener"><span class="maplogo">K</span>카카오맵에서 찾기</a>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title">장기요양 등급이 없다면?<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>등급이 없으면 원칙적으로 전액 본인부담으로 의료기기상사·복지용구 판매점에서 구입하거나 렌탈업체에서 대여해야 합니다.</p>
+        <div class="warn">⚠️ 급여는 "장기요양인정서"가 도착한 날부터 적용되고, 그 전 기간은 원칙적으로 소급 적용되지 않습니다. 퇴원이 급하면 우선 의료기기 대여점에서 전액 본인부담으로 대여하시고, 등급이 확정되면 그때부터 복지용구사업소를 통해 급여로 바꾸시면 됩니다.</div>
+        <a class="tel-btn naver" href="https://map.naver.com/p/search/양산시 의료기기 대여" target="_blank" rel="noopener"><span class="maplogo">N</span>네이버지도에서 의료기기 대여점 찾기</a>
+        <a class="tel-btn kakao" href="https://map.kakao.com/?q=양산시 의료기기 대여" target="_blank" rel="noopener"><span class="maplogo">K</span>카카오맵에서 찾기</a>
+      </div>
+    </details>
+
+    <div class="section-title" id="rehab"><span class="n">⑤</span>가까운 재활 자원</div>
+
+    <details class="card">
+      <summary><span class="summary-title"><b>재활병원</b>에서 입원치료나 외래치료를 고민하신다면<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>재활의학과 전문의·물리치료사가 있는 병원이면 뇌졸중·파킨슨병 등 진단명과 상관없이 입원이든 외래(통원)든 재활치료를 받으실 수 있습니다.</p>
+        <p>이 자료를 정리한 물리치료사 정용진이 직접 전화로 확인한 곳이며, 가나다순으로 나열했습니다. 양산시 전체 목록이 아니며, 특정 병원을 권유하는 것이 아닙니다.</p>
+        <a class="tel-btn" href="tel:055-360-1000"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산부산대학교병원</span><span class="num">055-360-1000</span></a>
+        <a class="tel-btn" href="tel:055-904-7575"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산제일병원</span><span class="num">055-904-7575</span><span style="display:block;font-size:0.68rem;font-weight:600;opacity:0.85;margin-top:1px;">※ 작성자 소속</span></a>
+        <a class="tel-btn naver" href="https://map.naver.com/p/search/양산시 재활의학과" target="_blank" rel="noopener"><span class="maplogo">N</span>더 찾아보시려면 지도에서 검색</a>
+        <div class="tip">💡 지도 검색은 재활의학과 표방 여부만 걸릴 수 있어, 실제 신경계 재활 가능 여부는 전화로 확인하시는 게 정확합니다.</div>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card" id="transfer">
+      <summary><span class="summary-title"><b>요양병원</b>을 고민하신다면<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>고령이시거나 보호자가 낮 시간 돌봄이 어려우면, 퇴원 후 바로 집보다 요양병원으로 옮겨 치료를 이어가는 경우도 많습니다. 이것도 아주 흔한 선택이에요.</p>
+        <p><span class="label">전원 고를 때 확인</span>① 재활의학과 전문의·물리치료사가 상주하는지 ② 건강보험심사평가원(심평원) 요양병원 적정성평가 등급 ③ 가족이 면회 다니기 편한 거리인지</p>
+        <div class="tip">💡 <b>② 지원제도의 장기요양보험·산정특례·본인부담상한제·재난적의료비는 요양병원으로 가셔도 똑같이 필요합니다.</b> 단, 장기요양등급은 미리 받아두시되 <b>재가급여·복지용구 등 실제 이용은 요양병원 입원 중엔 안 되고 퇴원 후부터</b> 가능합니다.</div>
+        <p style="margin-top:12px;">이 자료를 정리한 물리치료사 정용진이 직접 전화로 확인한 곳이며, 가나다순으로 나열했습니다. 양산시 전체 목록이 아니며, 특정 병원을 권유하는 것이 아닙니다.</p>
+        <a class="tel-btn" href="tel:055-364-1000"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산서울요양병원</span><span class="num">055-364-1000</span></a>
+        <a class="tel-btn" href="tel:055-912-9900"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>우리요양병원</span><span class="num">055-912-9900</span></a>
+        <a class="tel-btn naver" href="https://map.naver.com/p/search/양산시 요양병원" target="_blank" rel="noopener"><span class="maplogo">N</span>더 찾아보시려면 지도에서 검색</a>
+        <p class="verify-note" style="margin-top:10px;">💡 더 자세한 병원별 평가 정보는 "건강보험심사평가원 병원평가정보"를 검색해서 확인하실 수 있습니다.</p>
+        <span class="verify-note">최종확인: 2026-09</span>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="summary-title">양산시보건소 <b>지역사회 재활·방문건강관리</b><span class="badge low">🟡 퇴원 후 챙기면 됨</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p><span class="label">위치</span>경남 양산시 삽량로 169 (중부동)</p>
+        <p><span class="label">내용</span>방문건강관리, 지역사회중심재활사업 등 — 대상·절차는 보건소에 문의</p>
+        <a class="tel-btn" href="tel:055-392-5102"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산시보건소</span><span class="num">055-392-5102</span></a>
+      </div>
+    </details>
+
+    <div class="section-title" id="checklist"><span class="n">⑥</span>퇴원 전 집 점검 체크리스트</div>
+
+    <details class="card">
+      <summary><span class="summary-title">낙상 없는 집 만들기<span class="badge high">🔴 퇴원 전 필수</span></span><span class="arrow">›</span></summary>
+      <div class="card-body">
+        <p>☐ 방·화장실 문턱 없애거나 경사로 설치</p>
+        <p>☐ 화장실·욕실에 안전손잡이 설치</p>
+        <p>☐ 욕실 바닥 미끄럼 방지 매트</p>
+        <p>☐ 자주 다니는 길목에 물건 치우기</p>
+        <p>☐ 침대 높이 낮추고 야간등 설치</p>
+        <p>☐ 자주 쓰는 물건은 손 닿는 높이에 배치</p>
+        <div class="tip">💡 위쪽 "장비 준비하기" 섹션(④)의 안전손잡이·경사로는 대부분 복지용구 급여로 구입 가능하고, "몰라서 못 받는 지원제도" 섹션(②)의 주택 개조 지원으로 설치비도 지원받을 수 있습니다.</div>
+      </div>
+    </details>
+
+    <div class="section-title" id="emergency"><svg viewBox="0 0 24 24" width="20" height="20" style="flex-shrink:0;"><path d="M12 3.5 22 20H2L12 3.5Z" fill="#fff"/><rect x="11" y="9.5" width="2" height="5.3" rx="1" fill="#e74c3c"/><circle cx="12" cy="16.8" r="1.15" fill="#e74c3c"/></svg>지금 이 증상이면 즉시 119</div>
+
+    <div class="emergency-card">
+      <p>다음 중 <b>하나라도</b> 갑자기 나타나면 시간을 확인하고 바로 119에 신고하세요. 뇌졸중은 <b>골든타임(3~4.5시간)</b> 안에 치료를 시작해야 회복 가능성이 크게 높아집니다.</p>
+      <div class="fast-grid">
+        <div class="fast-item"><b>이</b><span>웃을 때 한쪽 입꼬리가 안 올라감 (안면마비)</span></div>
+        <div class="fast-item"><b>웃</b><span>발음이 어눌하거나 말이 안 나옴</span></div>
+        <div class="fast-item"><b>손</b><span>한쪽 팔에 힘이 빠져 안 올라감</span></div>
+        <div class="fast-item"><b>발</b><span>한쪽 다리에 힘이 빠지거나 걷지 못함</span></div>
+      </div>
+      <p>그 외에도 갑자기 심한 두통, 어지럼증, 시야 이상, 한쪽으로 시선이 쏠리는 증상도 뇌졸중을 의심해야 합니다.</p>
+      <a class="tel-btn" style="background:#e74c3c; flex-direction:row; gap:8px;" href="tel:119"><svg viewBox="0 0 24 24" width="20" height="20" style="flex-shrink:0;"><path d="M12 3.5 22 20H2L12 3.5Z" fill="#fff"/><rect x="11" y="9.5" width="2" height="5.3" rx="1" fill="#e74c3c"/><circle cx="12" cy="16.8" r="1.15" fill="#e74c3c"/></svg>즉시 119 신고</a>
+      <div class="tip">💡 증상이 시작된 시각을 꼭 기억해 두세요. 119에 신고할 때 그 시각을 알려주시면 치료가 빨라집니다.</div>
+      <p class="source-note">출처: 대한뇌졸중학회 '이웃손발' 조기증상 캠페인 · 질병관리청 국가건강정보포털 · 소방청 응급증상 대응 안내</p>
+    </div>
+
+    <details class="card">
+      <summary>응급은 아니지만 상담이 필요할 때<span class="arrow">›</span></summary>
+      <div class="card-body">
+        <a class="tel-btn secondary" href="tel:129"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>보건복지 상담센터 (모든 복지제도 안내)</span><span class="num">129</span></a>
+        <a class="tel-btn secondary" href="tel:055-392-5102"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산시보건소</span><span class="num">055-392-5102</span></a>
+        <a class="tel-btn secondary" href="tel:055-392-2114"><span class="lbl"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:3px;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" fill="currentColor"/></svg>양산시청 대표전화</span><span class="num">055-392-2114</span></a>
+      </div>
+    </details>
+
+    <div class="footer-note">
+      환자·보호자를 위해 정리한 시민 정보 자료입니다.<br>
+      내용은 2026년 9월 기준이며<br>
+      실제 지원 여부·금액은 해당 기관에서 다시 확인해 주세요.<br>
+      정리: 양산제일병원(작성자 소속) 재활치료팀장 정용진<br>
+      <span style="font-size:0.76rem; opacity:0.8;">※ 작성자 소속 명시이며, 이 페이지는 양산제일병원의 공식 서비스가 아닙니다.</span>
+    </div>
+  </div>
+
+<script>
+  function openAndScroll(el, smooth) {
+    if (el.tagName === 'DETAILS') { el.open = true; }
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  }
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (history.pushState) { history.pushState(null, '', '#' + id); } else { location.hash = id; }
+    openAndScroll(el, true);
+  }
+  function choosePath(path) {
+    document.getElementById('path-home').classList.toggle('selected', path === 'home');
+    document.getElementById('path-transfer').classList.toggle('selected', path === 'transfer');
+    if (path === 'transfer') { goTo('transfer'); }
+  }
+  window.addEventListener('DOMContentLoaded', function () {
+    if (location.hash) {
+      var el = document.getElementById(location.hash.substring(1));
+      if (el) setTimeout(function () { openAndScroll(el, false); }, 50);
+    }
+  });
+  function setFs(size) {
+    document.documentElement.setAttribute('data-fs', size);
+    document.querySelectorAll('.fs-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('fs-' + size).classList.add('active');
+    try { localStorage.setItem('cns-guide-fs', size); } catch(e) {}
+  }
+  try {
+    var saved = localStorage.getItem('cns-guide-fs');
+    if (saved) setFs(saved);
+  } catch(e) {}
+</script>
+</body>
+</html>
