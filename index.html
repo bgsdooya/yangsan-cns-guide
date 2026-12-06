@@ -9,7 +9,7 @@
 <meta property="og:title" content="양산 재활귀가 디딤돌">
 <meta property="og:description" content="중추신경계 질환으로 도움이 필요하신 분과 보호자를 위한 안내입니다. 몇 가지만 답하시면 지금 확인하실 것만 추려서 보여드립니다.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <!-- ===== 접속 측정: GA4를 쓰시려면 아래 주석을 풀고 G-XXXXXXXXXX 자리에 측정 ID를 넣으세요 =====
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -175,8 +175,10 @@ img{max-width:100%}
 .acts .ana[aria-pressed="true"]{background:var(--muted);border-color:var(--muted);color:var(--bg)}
 .item.off .acts{display:none}
 .deep{
-  border-top:1px solid var(--line);display:block;padding:12px 18px;
-  font-size:.82rem;color:var(--accent);text-decoration:none;font-weight:700;
+  border-top:1px solid var(--line);display:block;width:100%;text-align:left;
+  padding:14px 18px;font-size:.84rem;color:var(--accent);font-weight:700;
+  background:none;border-left:0;border-right:0;border-bottom:0;
+  font-family:inherit;cursor:pointer;min-height:48px;
 }
 .deep:hover{background:var(--accent-soft)}
 .item.done .deep,.item.na .deep,.item.off .deep{display:none}
@@ -209,7 +211,56 @@ img{max-width:100%}
 .btn{font-family:inherit;font-size:.87rem;font-weight:700;cursor:pointer;background:var(--accent);color:var(--on-accent);border:none;border-radius:8px;padding:13px}
 .msg{font-size:.8rem;font-weight:700;color:var(--ok)}
 .msg.bad{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- 바텀시트 ---- */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet .pn{
+  position:relative;width:100%;max-width:600px;background:var(--bg);
+  border-radius:18px 18px 0 0;max-height:88vh;display:flex;flex-direction:column;
+  box-shadow:0 -8px 30px rgba(0,0,0,.3);animation:sheetUp .22s ease;
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet .hd{
+  flex:0 0 auto;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:14px 16px;display:flex;align-items:center;gap:12px;border-radius:18px 18px 0 0;
+}
+.sheet .hd h2{flex:1;margin:0;font-size:1.1rem;font-weight:900;letter-spacing:-.4px;min-width:0;line-height:1.35}
+.sheet .x{
+  flex:0 0 auto;min-width:60px;min-height:46px;border:1.5px solid var(--line);
+  border-radius:10px;background:var(--bg);color:var(--muted);
+  font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+}
+.sheet .x:hover{border-color:var(--accent);color:var(--accent)}
+.sheet .ba{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px));
+}
+.drow{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.drow:last-of-type{border-bottom:none}
+.drow .k{flex:0 0 72px;font-size:.78rem;font-weight:700;color:var(--accent);padding-top:2px}
+.drow .v{flex:1;font-size:.88rem;line-height:1.62;min-width:0}
+.dtip{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.85rem;line-height:1.6}
+.dwarn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px;font-size:.85rem;color:var(--warn);line-height:1.6}
+.dlink{display:block;margin-top:16px;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:.9rem;padding:15px;border-radius:10px}
+.dfoot{margin-top:16px;font-size:.73rem;color:var(--faint);line-height:1.6}
+
+/* ---- 천천히 챙겨도 되는 것 ---- */
+.later{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.later h2{font-size:1.02rem;font-weight:900;letter-spacing:-.4px;margin:0 0 3px}
+.later .s{font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.lrow{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:58px;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:13px 16px;margin-bottom:8px;font-family:inherit;cursor:pointer;
+}
+.lrow:hover{border-color:var(--accent)}
+.lrow .t{flex:1;min-width:0}
+.lrow .t b{display:block;font-size:.95rem;font-weight:700;color:var(--fg)}
+.lrow .t span{display:block;font-size:.78rem;color:var(--muted);margin-top:1px}
+.lrow .c{flex:0 0 auto;color:var(--accent);font-weight:700;font-size:.82rem}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.sheet .pn{animation:none}}
 </style>
 </head>
 <body>
@@ -306,6 +357,12 @@ img{max-width:100%}
 
     <div class="list" id="list"></div>
 
+    <div class="later" id="laterSec">
+      <h2>천천히 챙겨도 되는 것</h2>
+      <p class="s">급하지 않지만 알아두시면 도움이 되는 제도입니다.</p>
+      <div id="laterList"></div>
+    </div>
+
     <div class="orgs">
       <h2>재활을 이어서 받을 수 있는 곳</h2>
       <p class="sub">한 가지만 있는 것이 아닙니다. 상태와 형편에 맞춰 고르시면 됩니다.</p>
@@ -334,7 +391,7 @@ img{max-width:100%}
         <span class="msg" id="copyMsg" hidden>복사했습니다. 카카오톡으로 붙여넣으시면 됩니다.</span>
       </div>
       <button class="ghost" id="restart">처음부터 다시 선택</button>
-      <a class="ghost" style="text-decoration:none;text-align:center;display:block" href="./guide.html">제도 전체 목록 보기 (자세한 금액·조건)</a>
+      <a class="ghost" style="text-decoration:none;text-align:center;display:block" href="./guide.html">전체 제도 목록 (인쇄용)</a>
     </div>
 
     <p class="tiny">
@@ -345,6 +402,17 @@ img{max-width:100%}
     </p>
   </section>
 
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="bd" id="sheetBd"></div>
+  <div class="pn" role="dialog" aria-modal="true" aria-labelledby="sheetTtl">
+    <div class="hd">
+      <h2 id="sheetTtl"></h2>
+      <button class="x" id="sheetX">닫기</button>
+    </div>
+    <div class="ba" id="sheetBody"></div>
+  </div>
 </div>
 
 <script>
@@ -484,6 +552,198 @@ img{max-width:100%}
       when:function(s){ return s.place==='home'; } }
   ];
 
+
+  /* ===== 제도별 상세 (금액·조건은 이 파일 한 곳에서만 관리) ===== */
+  var UPDATED = '2026년 12월 기준';
+  var DETAIL = {
+    'ltc': { ttl:'노인장기요양보험 등급 신청', rows:[
+      ['대상','65세 미만이어도 뇌졸중·파킨슨병 등 노인성 질병으로 6개월 이상 혼자 일상생활이 어려우면 신청하실 수 있습니다.'],
+      ['받는 것','방문요양·방문목욕·방문간호, 주간보호, 복지용구 대여·구입 지원, 요양시설 입소.'],
+      ['신청','65세 미만은 인터넷 최초신청이 안 됩니다. 공단 지사 방문·우편·팩스로 신청하시고 의사소견서를 첨부합니다.'],
+      ['걸리는 시간','신청부터 판정까지 보통 한 달쯤 걸립니다.']
+    ], tip:'등급이 나와야 방문요양과 복지용구를 쓰실 수 있습니다. 퇴원이 정해지기 전에 미리 신청해 두시는 편이 좋습니다.',
+       link:{href:'https://www.longtermcare.or.kr/', label:'국민건강보험공단 장기요양보험'} },
+
+    'ltc-wait': { ttl:'장기요양등급 판정을 기다리는 중', rows:[
+      ['지금 할 일','다시 신청하실 필요는 없습니다. 결과를 기다리시면 됩니다.'],
+      ['결과가 나오면','복지용구사업소에 급여확인서를 가지고 가시면 침대·휠체어·안전손잡이 등을 저렴하게 쓰실 수 있고, 방문요양·주간보호도 계약하실 수 있습니다.'],
+      ['급여 시작일','장기요양인정서가 도착한 날부터 적용됩니다. 그 전에 쓰신 비용은 원칙적으로 소급되지 않습니다.']
+    ], warn:'퇴원이 급하시면 우선 의료기기 대여점에서 전액 본인부담으로 빌리시고, 등급이 나온 뒤 복지용구 급여로 바꾸시면 됩니다.',
+       link:{href:'https://www.longtermcare.or.kr/', label:'진행 상황 조회 (장기요양보험)'} },
+
+    'spec-stroke': { ttl:'산정특례 (뇌혈관질환)', rows:[
+      ['대상','뇌졸중 등 뇌혈관질환으로 입원해 수술이나 시술을 받으신 경우.'],
+      ['혜택','정해진 기간 동안 진료비 본인부담률이 크게 낮아집니다.'],
+      ['기간','입원일 또는 수술·시술일부터 최대 30일입니다.'],
+      ['신청','병원에서 청구할 때 자동으로 적용되는 경우가 많습니다. 입원 중에 원무과에 적용 여부를 확인하세요.']
+    ], warn:'기간이 끝나면 그 다음부터 병원비가 올라갑니다. 재활치료로 입원이 길어질 예정이라면 30일이 지나는 시점을 미리 계산해 두시고, 이후 비용을 원무과에 문의해 두세요.',
+       link:{href:'https://www.nhis.or.kr/static/html/wbma/c/wbmac0215.html', label:'국민건강보험공단 산정특례 안내'} },
+
+    'spec-park': { ttl:'희귀질환 산정특례 (파킨슨병)', rows:[
+      ['대상','파킨슨병 등 희귀질환으로 진단받고 등록하신 경우.'],
+      ['혜택','진료비 본인부담률이 낮아집니다.'],
+      ['기간','등록일부터 5년입니다. 기간이 끝나면 재등록하실 수 있습니다.'],
+      ['신청','주치의에게 등록 서류를 요청하신 뒤 공단에 등록합니다.']
+    ], warn:'본인부담률이 단계적으로 낮아지는 중이라 시점에 따라 다릅니다. 지금 적용되는 비율은 원무과나 공단에 확인하세요.',
+       tip:'뇌졸중의 산정특례는 최대 30일이지만, 파킨슨병은 5년입니다. 두 제도는 완전히 다릅니다.',
+       link:{href:'https://www.nhis.or.kr/static/html/wbma/c/wbmac0215.html', label:'국민건강보험공단 산정특례 안내'} },
+
+    'spec-etc': { ttl:'산정특례 해당 여부 확인', rows:[
+      ['어떻게 갈리나','진단명에 따라 중증질환으로 들어가기도 하고, 희귀질환으로 들어가기도 하고, 해당되지 않기도 합니다.'],
+      ['물어보실 것','진단명을 말씀하시고 산정특례 대상인지, 대상이면 어느 쪽인지, 기간이 얼마인지 물어보세요.'],
+      ['어디에','주치의 또는 병원 원무과입니다.']
+    ], link:{href:'https://www.nhis.or.kr/static/html/wbma/c/wbmac0215.html', label:'국민건강보험공단 산정특례 안내'} },
+
+    'disaster': { ttl:'재난적의료비 지원', rows:[
+      ['대상','낸 의료비가 가구 연소득의 10%를 넘는 경우. 소득은 기준중위소득 100% 이하가 기본이고, 개별심사로 200%까지 볼 수 있습니다. 가구 재산 합산 7억원 이하여야 합니다.'],
+      ['혜택','본인부담 의료비의 50~80%를 연간 최대 5천만원까지 지원합니다.'],
+      ['신청 기한','입원은 퇴원한 날, 외래는 마지막으로 진료받은 날부터 180일 안에 공단 지사로 신청하세요.'],
+      ['입원 중이면','병원에 직접 지급을 신청하면 병원비를 먼저 내지 않고 처리할 수 있습니다. 사회복지팀에 문의하세요.']
+    ], warn:'요양병원 입원비와 간병비, 특실·1인실 비용, 미용·성형 진료비는 지원 대상에서 빠집니다.',
+       tip:'본인부담상한제와는 다른 제도입니다. 둘 다 해당되는지 함께 물어보세요.',
+       link:{href:'https://www.nhis.or.kr/static/html/wbma/c/wbmac0222.html', label:'국민건강보험공단 재난적의료비 안내'} },
+
+    'si-benefit': { ttl:'산재보험 추가 급여', rows:[
+      ['요양급여','치료비가 지급됩니다.'],
+      ['간병급여','치료가 끝난 뒤에도 간병이 필요한 경우 지급됩니다.'],
+      ['장해급여','치료 후 장해가 남은 경우 지급됩니다.'],
+      ['직업재활급여','다시 일할 수 있도록 훈련·고용 지원이 있습니다.'],
+      ['재활보조기구','휠체어·보조기 등을 지원받으실 수 있습니다.']
+    ], warn:'급여마다 대상과 신청 시기가 다르고 사례별 편차가 큽니다. 다니시는 병원의 산재 담당자와 근로복지공단에 꼭 함께 확인하세요.' },
+
+    'ai-settle': { ttl:'합의 전에 확인하실 것', rows:[
+      ['합의금에 포함되는 것','이미 쓴 치료비뿐 아니라 앞으로 들어갈 향후치료비와 간병비(개호비)가 함께 들어갑니다.'],
+      ['합의 후에는','원칙적으로 추가로 받기 어렵습니다.'],
+      ['먼저 하실 일','재활이 앞으로 얼마나 더 필요한지 주치의와 담당 치료사에게 물어보세요. 신경계 손상은 회복에 오래 걸립니다.']
+    ], warn:'보상 범위는 과실 비율과 사고 내용에 따라 달라집니다. 다니시는 병원의 자동차보험 담당자와 보험사에 확인하세요.' },
+
+    'reg': { ttl:'장애인 등록', rows:[
+      ['대상','마비나 기능장애가 남아 있는 경우. 증상이 고정된 뒤에 판정하며 보통 발병 6개월에서 1년 이후입니다.'],
+      ['신청','주소지 읍·면·동 주민센터를 방문하시거나 정부24에서 신청하실 수 있습니다.'],
+      ['서류','병원에서 발급하는 장애정도 심사용 진단서와 검사자료가 필요합니다.'],
+      ['지금 할 일','어떤 서류가 필요한지 주치의에게 미리 물어두세요.']
+    ], tip:'활동지원서비스, 전기요금·통신비 할인, 자동차 세금 감면, 주택 개조 지원은 모두 장애인 등록을 마쳐야 시작됩니다. 교통약자 콜택시도 등록이 필요할 수 있습니다.' },
+
+    'overlap': { ttl:'장기요양과 활동지원, 함께 쓸 수 있나', rows:[
+      ['등록 자체','장기요양등급과 장애인 등록은 둘 다 받으실 수 있습니다.'],
+      ['이용은','장기요양 재가급여(방문요양 등)와 장애인 활동지원은 함께 쓰는 데 제한이 있습니다.'],
+      ['65세가 되면','활동지원에서 장기요양으로 넘어가는 문제가 생길 수 있습니다.'],
+      ['물어보실 것','두 가지 중 어느 쪽이 더 유리한지, 바꿀 수 있는지 공단에 확인하세요.']
+    ], warn:'기준이 바뀌어 왔습니다. 들으신 내용과 다를 수 있으니 공단에 직접 확인하시는 편이 정확합니다.' },
+
+    'dev-y': { ttl:'복지용구 급여', rows:[
+      ['한도','연간 160만원까지입니다. 공단부담금과 본인부담금을 합한 금액입니다.'],
+      ['본인부담','일반 15%, 감경 대상 6~9%, 기초생활수급자 0%입니다.'],
+      ['대여 품목','전동·수동 침대, 수동휠체어, 욕창예방매트리스, 이동욕조.'],
+      ['구입 품목','안전손잡이, 성인용 보행기, 지팡이, 미끄럼방지매트, 이동변기, 목욕의자.'],
+      ['신청','복지용구사업소에 장기요양 급여확인서를 가지고 방문해 계약하시면 본인부담금만 내시면 됩니다.']
+    ], tip:'등급 종류에 따라 받으실 수 있는 품목이 다릅니다. 사업소에 미리 문의하세요.',
+       link:{href:'https://www.longtermcare.or.kr/', label:'복지용구사업소 찾기 (장기요양보험)'} },
+
+    'dev-n': { ttl:'등급이 없을 때 장비 구하기', rows:[
+      ['지금은','의료기기 대여점이나 복지용구 판매점에서 전액 본인부담으로 빌리거나 구입하셔야 합니다.'],
+      ['등급이 나오면','복지용구사업소를 통해 급여로 바꾸시면 됩니다.'],
+      ['먼저 챙길 것','침대, 휠체어, 안전손잡이, 보행기 순으로 급한 것부터 준비하세요.']
+    ], warn:'급여는 장기요양인정서가 도착한 날부터 적용됩니다. 그 전에 쓰신 비용은 원칙적으로 소급되지 않습니다.' },
+
+    'taxi': { ttl:'교통약자 이동지원', rows:[
+      ['콜택시 대상','휠체어를 이용하시는 교통약자입니다. 24시간 운영하며 양산시 관내 1회 2,000원입니다.'],
+      ['바우처택시 대상','휠체어는 아니지만 보행이 어려운 양산시 거주 교통약자입니다. 오전 6시부터 오후 10시까지 운영합니다.'],
+      ['바우처 요금','실제 택시요금과 상관없이 2,000원 정액만 내시고 차액은 양산시가 지원합니다. 1일 편도 4회, 월 최대 10만원까지입니다.'],
+      ['신청','양산시교통약자이동지원센터 055-381-9663. 경남 지역은 1566-4488도 있습니다.']
+    ], tip:'병원 진료나 재활치료 가실 때도 이용하실 수 있습니다. 예약은 하루 전에 하시는 편이 안전합니다.',
+       warn:'대부분 장애인 등록이나 보행상 장애 확인이 먼저입니다. 등록 전이라도 가능한지 센터에 물어보세요.' },
+
+    'homesafe': { ttl:'집 안전점검과 개조 지원', rows:[
+      ['점검할 곳','방·화장실 문턱, 화장실·욕실 안전손잡이, 욕실 바닥 미끄럼 방지, 자주 다니는 길목의 물건, 침대 높이와 야간등, 자주 쓰는 물건의 높이.'],
+      ['개조 지원 대상','저소득(기준 중위소득 이하) 등록장애인 가구입니다.'],
+      ['지원 내용','안전손잡이·경사로 설치, 화장실 개조, 출입문 문턱 제거 등을 가구당 일정 한도까지 지원합니다.'],
+      ['문의','양산시청 노인장애인과 055-392-2522']
+    ], tip:'안전손잡이와 경사로는 장기요양등급이 있으시면 복지용구 급여로도 저렴하게 구입하실 수 있습니다.',
+       warn:'지원 한도는 연도와 지자체에 따라 달라집니다. 신청 전에 시청에 확인하세요.' },
+
+    /* ---- 천천히 챙겨도 되는 제도 ---- */
+    'cap': { ttl:'본인부담상한제', rows:[
+      ['내용','1년 동안 낸 건강보험 본인부담금이 소득분위별 상한액을 넘으면, 넘은 금액을 공단이 돌려줍니다.'],
+      ['신청','공단이 대상자에게 환급 안내문을 보냅니다. 안내문을 받은 날부터 3년 안에 신청하시면 됩니다.'],
+      ['확인','국민건강보험공단 홈페이지나 The건강보험 앱에서 조회하실 수 있습니다. 1577-1000']
+    ], tip:'오래 입원하거나 재활치료를 길게 받으셨다면 꼭 확인해 보세요. 모르고 못 받는 분이 많습니다.',
+       warn:'산재보험이나 자동차보험으로 받은 치료는 해당되지 않습니다.',
+       link:{href:'https://www.nhis.or.kr/static/html/wbma/c/wbmac0222.html', label:'국민건강보험공단'} },
+
+    'pas': { ttl:'장애인 활동지원서비스', rows:[
+      ['대상','만 6세에서 64세 등록장애인입니다. 소득과 상관없이 신청하실 수 있습니다.'],
+      ['받는 것','활동지원사가 집으로 방문해 식사·이동·외출을 도와드립니다.'],
+      ['신청','읍·면·동 주민센터에 접수하시면 국민연금공단이 방문조사를 한 뒤 등급이 정해집니다. 1355']
+    ], warn:'장기요양 재가급여와 함께 쓰는 데 제한이 있습니다. 어느 쪽이 유리한지 먼저 확인하세요.' },
+
+    'fam': { ttl:'가족요양비', rows:[
+      ['대상','장기요양 등급자를 시설이나 재가서비스로 돌보기 어려운 특별한 사유가 있어 가족이 직접 돌보는 경우입니다.'],
+      ['혜택','요양보호사 자격이 없어도 매달 현금으로 지급됩니다.'],
+      ['신청','국민건강보험공단 1577-1000으로 문의하시면 담당자가 방문조사 후 결정합니다.']
+    ], warn:'금액은 매년 조정됩니다. 정확한 금액은 공단에 확인하세요.' },
+
+    'elec': { ttl:'전기요금 · 통신비 할인', rows:[
+      ['전기요금 대상','장애 정도가 심한(중증) 등록장애인입니다.'],
+      ['전기요금 신청','한전ON, 주민센터, 또는 한전 고객센터 123번. 장애인등록증과 최근 전기요금 영수증이 필요합니다.'],
+      ['통신비','이동통신 3사 대리점이나 고객센터에서 요금 감면을 신청하실 수 있습니다. 감면율은 통신사와 요금제마다 다릅니다.']
+    ], warn:'할인 금액과 조건은 바뀔 수 있습니다. 신청 전에 한전과 통신사에 확인하세요.' },
+
+    'car': { ttl:'자동차 세금 감면', rows:[
+      ['대상','장애 정도가 심한 등록장애인 명의 차량 1대입니다. 배우자나 직계존비속과 공동명의도 됩니다.'],
+      ['혜택','취득세와 자동차세가 면제되고 LPG 차량을 쓰실 수 있습니다.'],
+      ['신청','시·군·구청 차량등록 담당 부서에 장애인등록증과 자동차등록증을 가지고 신청하세요.']
+    ], warn:'배기량 등 차량 조건이 있습니다. 구입 전에 구청에 확인하세요.',
+       link:{href:'https://www.gov.kr/portal/rcvfvrSvc/dtlEx/131200000004', label:'정부24 안내'} },
+
+    'house': { ttl:'주택 개조 지원', rows:[
+      ['대상','저소득(기준 중위소득 이하) 등록장애인 가구입니다.'],
+      ['지원 내용','안전손잡이·경사로 설치, 화장실 개조, 출입문 문턱 제거 등입니다.'],
+      ['문의','양산시청 노인장애인과 055-392-2522']
+    ], warn:'한도는 연도와 지자체에 따라 달라집니다. 신청 전에 시청에 확인하세요.' }
+  };
+
+  var LATER = [
+    { id:'cap',   ttl:'본인부담상한제',        sub:'1년간 낸 병원비 돌려받기', when:nhi },
+    { id:'pas',   ttl:'장애인 활동지원서비스', sub:'집으로 돌봄 인력이 옵니다' },
+    { id:'fam',   ttl:'가족요양비',            sub:'가족이 직접 돌보실 때' },
+    { id:'elec',  ttl:'전기요금 · 통신비 할인', sub:'중증 등록장애인' },
+    { id:'car',   ttl:'자동차 세금 감면',      sub:'취득세 · 자동차세 면제' },
+    { id:'house', ttl:'주택 개조 지원',        sub:'손잡이 · 경사로 · 화장실' }
+  ];
+
+  /* ===== 바텀시트 ===== */
+  var sheetOn = false;
+  function openSheet(id){
+    var d = DETAIL[id]; if(!d) return;
+    $('sheetTtl').textContent = d.ttl;
+    var html = '';
+    (d.rows||[]).forEach(function(r){
+      html += '<div class="drow"><div class="k">' + r[0] + '</div><div class="v">' + r[1] + '</div></div>';
+    });
+    if(d.tip)  html += '<div class="dtip">' + d.tip + '</div>';
+    if(d.warn) html += '<div class="dwarn">' + d.warn + '</div>';
+    if(d.link) html += '<a class="dlink" href="' + d.link.href + '" target="_blank" rel="noopener">' + d.link.label + ' →</a>';
+    html += '<p class="dfoot">' + UPDATED + ' · 금액과 조건은 바뀔 수 있으니 신청 전 해당 기관에 확인해 주세요.</p>';
+    $('sheetBody').innerHTML = html;
+    $('sheetBody').scrollTop = 0;
+    $('sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    sheetOn = true;
+    try { history.pushState({ step:curStep, sheet:id, s:snapS() }, ''); } catch(e){}
+    $('sheetX').focus();
+  }
+  function closeSheet(fromBack){
+    if(!sheetOn) return;
+    $('sheet').hidden = true;
+    document.body.style.overflow = '';
+    sheetOn = false;
+    if(!fromBack){ try { history.back(); } catch(e){} }
+  }
+  $('sheetX').addEventListener('click', function(){ closeSheet(false); });
+  $('sheetBd').addEventListener('click', function(){ closeSheet(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && sheetOn) closeSheet(false); });
+
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg>';
   var CHECK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 L9.5 18 L20 6.5"/></svg>';
   var MINUS_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12 H19"/></svg>';
@@ -491,27 +751,32 @@ img{max-width:100%}
   function skipDx(){ return S.ins==='si' || S.ins==='ai'; }
   function stepsOf(){ return skipDx() ? [1,3,4,5] : [1,2,3,4,5]; }
 
+  var curStep = 1;
   function show(n){
+    curStep = n;
     [1,2,3,4,5].forEach(function(i){ $('s'+i).hidden = i!==n; });
     var seq = stepsOf(), at = seq.indexOf(n), html = '';
     for(var i=0;i<seq.length;i++) html += '<i class="dot' + (at>=0 && i<=at ? ' on' : '') + '"></i>';
     $('steps').innerHTML = html;
     window.scrollTo(0,0);
   }
-  /* 휴대폰 뒤로가기로 앞 질문으로 돌아가기 */
-  function stateOf(n){
-    return { step:n, s:{ ins:S.ins, dx:S.dx, place:S.place, grade:S.grade } };
-  }
+  /* 휴대폰 뒤로가기로 시트를 닫고, 앞 질문으로 돌아가기 */
+  function snapS(){ return { ins:S.ins, dx:S.dx, place:S.place, grade:S.grade }; }
+  function stateOf(n){ return { step:n, s:snapS() }; }
   function go(n){
     show(n);
     try { history.pushState(stateOf(n), ''); } catch(e){}
   }
   window.addEventListener('popstate', function(e){
     var st = e.state;
+    if(sheetOn && (!st || !st.sheet)) closeSheet(true);
     if(!st || !st.step) return;
+    if(st.sheet) return;
     if(st.s){ S.ins = st.s.ins; S.dx = st.s.dx; S.place = st.s.place; S.grade = st.s.grade; }
-    if(st.step === 5) render();
-    show(st.step);
+    if(st.step !== curStep){
+      if(st.step === 5) render();
+      show(st.step);
+    }
   });
 
   document.querySelectorAll('.choice').forEach(function(b){
@@ -630,11 +895,11 @@ img{max-width:100%}
         el.appendChild(wh);
       }
 
-      if(it.more){
-        var dp = document.createElement('a');
+      if(DETAIL[it.id]){
+        var dp = document.createElement('button');
         dp.className = 'deep';
-        dp.href = './guide.html#' + it.more;
-        dp.textContent = '이 제도의 금액 · 조건 자세히 보기 →';
+        dp.textContent = '금액 · 조건 · 신청방법 자세히 보기 ▸';
+        dp.addEventListener('click', function(){ openSheet(it.id); });
         el.appendChild(dp);
       }
 
@@ -715,6 +980,16 @@ img{max-width:100%}
     $('hint').textContent = left ? '하나씩 전화만 하시면 됩니다' : '';
     $('barfill').style.width = (total ? ((dn+na)/total*100) : 0) + '%';
     $('banner').hidden = !(total && left === 0);
+    var lb = $('laterList');
+    lb.textContent = '';
+    LATER.filter(function(x){ return !x.when || x.when(S); }).forEach(function(x){
+      var r = document.createElement('button');
+      r.className = 'lrow';
+      r.innerHTML = '<span class="t"><b>' + x.ttl + '</b><span>' + x.sub + '</span></span><span class="c">보기 ▸</span>';
+      r.addEventListener('click', function(){ openSheet(x.id); });
+      lb.appendChild(r);
+    });
+
     $('tabMine').setAttribute('aria-pressed', mode==='mine');
     $('tabAll').setAttribute('aria-pressed', mode==='all');
     if(!$('sharePanel').hidden) $('shareUrl').value = shareUrl();
