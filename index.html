@@ -60,6 +60,7 @@ body{
   background:var(--bg);color:var(--fg);
   font-family:var(--font);font-size:1rem;line-height:1.55;
   -webkit-text-size-adjust:100%;
+  word-break:keep-all;overflow-wrap:break-word;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -90,10 +91,10 @@ img{max-width:100%}
   background:var(--accent-soft);border-left:4px solid var(--accent);
   border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:22px;
 }
-.intro p{margin:0;font-size:.92rem;line-height:1.55}
+.intro p{margin:0;font-size:.92rem;line-height:1.6;text-wrap:pretty}
 .intro a{display:inline-block;margin-top:8px;font-size:.84rem;color:var(--accent);font-weight:700}
-.q{font-size:1.5rem;line-height:1.32;font-weight:900;letter-spacing:-.7px;margin:0 0 6px}
-.qsub{color:var(--muted);font-size:.9rem;margin:0 0 24px}
+.q{font-size:1.5rem;line-height:1.32;font-weight:900;letter-spacing:-.7px;margin:0 0 6px;text-wrap:balance}
+.qsub{color:var(--muted);font-size:.9rem;margin:0 0 24px;text-wrap:pretty}
 .choices{display:flex;flex-direction:column;gap:12px}
 .choice{
   display:block;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:inherit;
@@ -108,7 +109,7 @@ img{max-width:100%}
 .back{margin-top:22px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--muted);padding:8px 0}
 .back:hover{color:var(--accent)}
 
-.rhead h1{font-size:1.39rem;line-height:1.35;font-weight:900;letter-spacing:-.7px;margin:0 0 4px}
+.rhead h1{font-size:1.39rem;line-height:1.35;font-weight:900;letter-spacing:-.7px;margin:0 0 4px;text-wrap:balance}
 .rhead p{margin:0;color:var(--muted);font-size:.87rem}
 .bar{height:10px;border-radius:999px;background:var(--surface);overflow:hidden;margin:14px 0 6px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;width:0;transition:width .3s}
@@ -137,9 +138,9 @@ img{max-width:100%}
 .item.na .box em{display:block}
 .item.na .box svg{display:none}
 .itxt{min-width:0;flex:1}
-.ttl{font-size:1.09rem;font-weight:700;letter-spacing:-.4px;line-height:1.4}
+.ttl{font-size:1.09rem;font-weight:700;letter-spacing:-.4px;line-height:1.4;text-wrap:balance}
 .item.done .ttl,.item.na .ttl{color:var(--muted)}
-.desc{font-size:.87rem;color:var(--muted);margin-top:5px}
+.desc{font-size:.87rem;color:var(--muted);margin-top:5px;text-wrap:pretty}
 .item.done .desc,.item.na .desc{display:none}
 .tags{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:6px;margin-bottom:8px}
 .tag{
@@ -221,8 +222,8 @@ img{max-width:100%}
   border:1px solid var(--line);border-radius:8px;padding:11px;
   background:var(--surface);color:var(--fg);resize:none;
 }
-.share textarea{font-size:.74rem;min-height:66px}
-.share input{font-size:.9rem;background:var(--bg);letter-spacing:.5px}
+.share textarea{font-size:.74rem;min-height:66px;word-break:break-all;overflow-wrap:anywhere}
+.share input{font-size:.9rem;background:var(--bg);letter-spacing:.5px;word-break:break-all}
 .btn{font-family:inherit;font-size:.87rem;font-weight:700;cursor:pointer;background:var(--accent);color:var(--on-accent);border:none;border-radius:8px;padding:13px}
 .msg{font-size:.8rem;font-weight:700;color:var(--ok)}
 .msg.bad{color:var(--accent)}
@@ -240,7 +241,7 @@ img{max-width:100%}
   flex:0 0 auto;background:var(--bg);border-bottom:1px solid var(--line);
   padding:14px 16px;display:flex;align-items:center;gap:12px;border-radius:18px 18px 0 0;
 }
-.sheet .hd h2{flex:1;margin:0;font-size:1.1rem;font-weight:900;letter-spacing:-.4px;min-width:0;line-height:1.35}
+.sheet .hd h2{flex:1;margin:0;font-size:1.1rem;font-weight:900;letter-spacing:-.4px;min-width:0;line-height:1.35;text-wrap:balance}
 .sheet .x{
   flex:0 0 auto;min-width:60px;min-height:46px;border:1.5px solid var(--line);
   border-radius:10px;background:var(--bg);color:var(--muted);
@@ -254,7 +255,7 @@ img{max-width:100%}
 .drow{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
 .drow:last-of-type{border-bottom:none}
 .drow .k{font-size:.76rem;font-weight:700;color:var(--accent);letter-spacing:.2px;margin-bottom:5px}
-.drow .v{font-size:.9rem;line-height:1.62;word-break:keep-all}
+.drow .v{font-size:.9rem;line-height:1.62;text-wrap:pretty}
 .dtip{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.85rem;line-height:1.6}
 .dwarn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px;font-size:.85rem;color:var(--warn);line-height:1.6}
 .dtel{
@@ -321,13 +322,6 @@ img{max-width:100%}
       <button class="choice" data-k="ins" data-v="si"><b>산재보험</b><span>일하다 다치셨거나 업무상 질병으로 승인받은 경우</span></button>
       <button class="choice" data-k="ins" data-v="ai"><b>자동차보험</b><span>교통사고로 치료받고 계신 경우</span></button>
       <button class="choice" data-k="ins" data-v="unk"><b>잘 모르겠습니다</b><span>우선 건강보험 기준으로 보여드립니다</span></button>
-    </div>
-    <button class="back" id="haveCode">받으신 주소나 코드가 있으신가요?</button>
-    <div class="share" id="codePanel" hidden>
-      <p>받으신 주소 전체를 붙여넣거나, 끝에 붙은 코드만 적어주세요.</p>
-      <input id="codeIn" placeholder="GSHN100000000000" autocomplete="off" spellcheck="false">
-      <button class="btn" id="codeBtn">불러오기</button>
-      <span class="msg bad" id="codeErr" hidden>주소나 코드를 다시 확인해 주세요.</span>
     </div>
   </section>
 
@@ -930,14 +924,6 @@ img{max-width:100%}
   }
   function shareUrl(){ return String(location.href).split('#')[0] + '#' + encode(); }
 
-  $('haveCode').addEventListener('click', function(){
-    var p = $('codePanel'); p.hidden = !p.hidden;
-    if(!p.hidden) $('codeIn').focus();
-  });
-  $('codeBtn').addEventListener('click', function(){
-    $('codeErr').hidden = true;
-    if(decode($('codeIn').value)){ render(); go(5); } else $('codeErr').hidden = false;
-  });
   $('shareBtn').addEventListener('click', function(){
     var p = $('sharePanel'); p.hidden = !p.hidden;
     $('copyMsg').hidden = true;
