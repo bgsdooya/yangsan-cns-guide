@@ -180,7 +180,7 @@ img{max-width:100%}
 .acts{border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px;background:var(--surface)}
 .acts button{
   flex:1;font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
-  min-height:50px;border:1.5px solid var(--line);border-radius:10px;
+  min-height:52px;border:1.5px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--muted);
   display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;
 }
@@ -257,6 +257,22 @@ img{max-width:100%}
 .drow .v{font-size:.9rem;line-height:1.62;word-break:keep-all}
 .dtip{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.85rem;line-height:1.6}
 .dwarn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px;font-size:.85rem;color:var(--warn);line-height:1.6}
+.dtel{
+  display:flex;flex-direction:column;gap:2px;margin-top:10px;padding:13px 15px;
+  border:1.5px solid var(--line);border-radius:10px;text-decoration:none;background:var(--bg);
+}
+.dtel:hover{border-color:var(--accent);background:var(--accent-soft)}
+.dtel .n{font-size:.84rem;font-weight:700;color:var(--fg);line-height:1.4}
+.dtel .n i{font-style:normal;font-weight:500;font-size:.72rem;color:var(--muted)}
+.dtel .v{font-size:1.05rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.dnote{margin-top:10px;font-size:.76rem;color:var(--muted);line-height:1.55}
+.dmaplab{margin:16px 0 7px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.dmaps{display:flex;gap:8px}
+.dmap{
+  flex:1;min-width:0;text-align:center;text-decoration:none;font-weight:700;font-size:.82rem;
+  padding:14px 8px;border-radius:10px;border:1.5px solid var(--line);color:var(--fg);background:var(--bg);
+}
+.dmap:hover{border-color:var(--accent);color:var(--accent)}
 .dlink{display:block;margin-top:16px;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:.9rem;padding:15px;border-radius:10px}
 .dfoot{margin-top:16px;font-size:.73rem;color:var(--faint);line-height:1.6}
 
@@ -380,21 +396,8 @@ img{max-width:100%}
 
     <div class="orgs">
       <h2>재활을 이어서 받을 수 있는 곳</h2>
-      <p class="sub">한 가지만 있는 것이 아닙니다. 상태와 형편에 맞춰 고르시면 됩니다.</p>
-      <dl>
-        <dt>재활병원 · 외래 재활</dt>
-        <dd>재활의학과 전문의와 치료사가 있는 곳. 입원과 통원 모두 가능합니다.</dd>
-        <dt>요양병원</dt>
-        <dd>의료기관입니다. 입원 중에는 장기요양 재가급여와 복지용구를 쓰실 수 없습니다.</dd>
-        <dt>요양원(노인요양시설)</dt>
-        <dd>장기요양 시설급여로 입소합니다. 등급이 있어야 하고, 의료진 상주는 병원과 다릅니다.</dd>
-        <dt>주간보호센터</dt>
-        <dd>낮에만 모시고 저녁에 집으로 옵니다. 등급이 있으면 이용하실 수 있습니다.</dd>
-        <dt>방문요양 · 방문간호</dt>
-        <dd>집으로 찾아옵니다. 집에서 지내시면서 돌봄을 받는 방법입니다.</dd>
-        <dt>양산시보건소</dt>
-        <dd>방문건강관리, 지역사회중심재활사업 등. 055-392-5102</dd>
-      </dl>
+      <p class="sub">한 가지만 있는 것이 아닙니다. 눌러보시면 연락처와 고르는 기준이 나옵니다.</p>
+      <div id="orgList"></div>
     </div>
 
     <div class="foot">
@@ -677,6 +680,59 @@ img{max-width:100%}
     ], tip:'안전손잡이와 경사로는 장기요양등급이 있으시면 복지용구 급여로도 저렴하게 구입하실 수 있습니다.',
        warn:'지원 한도는 연도와 지자체에 따라 달라집니다. 신청 전에 시청에 확인하세요.' },
 
+
+    /* ---- 재활을 이어서 받을 수 있는 곳 ---- */
+    'org-rehab': { ttl:'재활병원 · 외래 재활', rows:[
+      ['어떤 곳인가','재활의학과 전문의와 물리치료사가 있는 병원입니다. 진단명과 상관없이 입원과 통원 모두 가능합니다.'],
+      ['고르실 때','신경계 재활을 하는지, 입원이 가능한지, 통원 거리가 감당되는지를 전화로 확인하세요.']
+    ],
+      tels:[ {n:'양산부산대학교병원', t:'055-360-1000'},
+             {n:'양산제일병원', t:'055-904-7575', note:'작성자 소속'} ],
+      telnote:'이 자료를 정리한 물리치료사가 전화로 신경계 재활 진료를 확인한 곳이며 가나다순으로 적었습니다. 양산시 전체 목록이 아니고, 특정 병원을 권유하는 것이 아닙니다.',
+      maps:'양산시 재활의학과',
+      tip:'지도 검색은 재활의학과를 표방하는지만 걸릴 수 있어, 실제로 신경계 재활이 가능한지는 전화로 확인하시는 편이 정확합니다.' },
+
+    'org-ltch': { ttl:'요양병원', rows:[
+      ['어떤 곳인가','의료기관입니다. 고령이시거나 낮 시간 돌봄이 어려우면 집보다 요양병원으로 옮겨 치료를 이어가시는 경우도 많습니다.'],
+      ['고르실 때','① 재활의학과 전문의와 치료사가 상주하는지 ② 건강보험심사평가원 요양병원 적정성평가 등급 ③ 가족이 면회 다니기 편한 거리인지']
+    ],
+      tels:[ {n:'양산서울요양병원', t:'055-364-1000'},
+             {n:'우리요양병원', t:'055-912-9900'} ],
+      telnote:'이 자료를 정리한 물리치료사가 전화로 확인한 곳이며 가나다순으로 적었습니다. 양산시 전체 목록이 아니고, 특정 병원을 권유하는 것이 아닙니다.',
+      maps:'양산시 요양병원',
+      warn:'요양병원에 입원해 계시는 동안에는 장기요양 재가급여와 복지용구를 쓰실 수 없습니다. 등급은 미리 받아두시되 이용은 퇴원하신 뒤부터입니다.',
+      link:{href:'https://www.hira.or.kr/ra/eval/asmInfo.do?evlCd=14', label:'심사평가원 요양병원 평가결과 보기'} },
+
+    'org-fac': { ttl:'요양원(노인요양시설)', rows:[
+      ['어떤 곳인가','장기요양 시설급여로 입소해 생활하시는 곳입니다. 병원이 아니라서 의료진 상주는 병원과 다릅니다.'],
+      ['이용 조건','장기요양등급이 있어야 합니다.'],
+      ['고르실 때','공단 평가등급과 면회 거리를 함께 보세요.']
+    ],
+      maps:'양산시 요양원',
+      tip:'공단 사이트에서 "검색서비스 → 장기요양기관 찾기"로 지역을 양산시로 두면 평가등급까지 확인하실 수 있습니다.',
+      link:{href:'https://www.longtermcare.or.kr/', label:'장기요양기관 찾기 (평가등급)'} },
+
+    'org-day': { ttl:'주간보호센터 (데이케어)', rows:[
+      ['어떤 곳인가','낮 동안 시설에서 인지·신체활동 프로그램과 식사, 투약 관리를 받고 저녁에 집으로 돌아오십니다.'],
+      ['이용 조건','장기요양등급이 있으면 재가급여 한도 안에서 이용하십니다. 본인부담금이 있습니다.']
+    ],
+      maps:'양산시 주간보호센터',
+      tip:'보호자가 낮 시간에 일하셔야 한다면 방문요양보다 주간보호가 더 도움이 될 수 있습니다.',
+      link:{href:'https://www.longtermcare.or.kr/', label:'장기요양기관 찾기 (평가등급)'} },
+
+    'org-home': { ttl:'방문요양 · 방문간호', rows:[
+      ['어떤 곳인가','요양보호사가 집으로 찾아와 돌봄을 제공합니다. 방문목욕과 방문간호도 있습니다.'],
+      ['계약 전에','장기요양인정서와 표준장기요양이용계획서를 준비해 두세요.'],
+      ['고르실 때','집에서 가깝고 평가등급이 좋은 곳으로 고르시는 편이 좋습니다.']
+    ],
+      maps:'양산시 재가요양센터',
+      link:{href:'https://www.longtermcare.or.kr/', label:'장기요양기관 찾기 (평가등급)'} },
+
+    'org-health': { ttl:'양산시보건소', rows:[
+      ['위치','경남 양산시 삽량로 169 (중부동)'],
+      ['하는 일','방문건강관리, 지역사회중심재활사업 등입니다. 대상과 절차는 보건소에 문의하세요.']
+    ],
+      tels:[ {n:'양산시보건소', t:'055-392-5102'} ] },
     /* ---- 천천히 챙겨도 되는 제도 ---- */
     'cap': { ttl:'본인부담상한제', rows:[
       ['내용','1년 동안 낸 건강보험 본인부담금이 소득분위별 상한액을 넘으면, 넘은 금액을 공단이 돌려줍니다.'],
@@ -728,6 +784,16 @@ img{max-width:100%}
     { id:'house', ttl:'주택 개조 지원',        sub:'손잡이 · 경사로 · 화장실' }
   ];
 
+
+  var ORGS = [
+    { id:'org-rehab',  ttl:'재활병원 · 외래 재활', sub:'입원과 통원 모두 가능합니다' },
+    { id:'org-ltch',   ttl:'요양병원',            sub:'의료기관입니다' },
+    { id:'org-fac',    ttl:'요양원(노인요양시설)', sub:'장기요양 시설급여로 입소합니다' },
+    { id:'org-day',    ttl:'주간보호센터',        sub:'낮에만 모시고 저녁에 집으로 옵니다' },
+    { id:'org-home',   ttl:'방문요양 · 방문간호',  sub:'집으로 찾아옵니다' },
+    { id:'org-health', ttl:'양산시보건소',        sub:'방문건강관리 · 지역사회중심재활' }
+  ];
+
   /* ===== 바텀시트 ===== */
   var sheetOn = false;
   function openSheet(id){
@@ -737,8 +803,21 @@ img{max-width:100%}
     (d.rows||[]).forEach(function(r){
       html += '<div class="drow"><div class="k">' + r[0] + '</div><div class="v">' + r[1] + '</div></div>';
     });
+    (d.tels||[]).forEach(function(t){
+      html += '<a class="dtel" href="tel:' + t.t.replace(/-/g,'') + '">' +
+                '<span class="n">' + t.n + (t.note ? ' <i>※ ' + t.note + '</i>' : '') + '</span>' +
+                '<span class="v">' + t.t + '</span></a>';
+    });
+    if(d.telnote) html += '<p class="dnote">' + d.telnote + '</p>';
     if(d.tip)  html += '<div class="dtip">' + d.tip + '</div>';
     if(d.warn) html += '<div class="dwarn">' + d.warn + '</div>';
+    if(d.maps){
+      var q = encodeURIComponent(d.maps);
+      html += '<p class="dmaplab">지도에서 더 찾아보기</p><div class="dmaps">' +
+                '<a class="dmap" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">네이버지도</a>' +
+                '<a class="dmap" href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener">카카오맵</a>' +
+              '</div>';
+    }
     if(d.link) html += '<a class="dlink" href="' + d.link.href + '" target="_blank" rel="noopener">' + d.link.label + ' →</a>';
     html += '<p class="dfoot">' + UPDATED + ' · 금액과 조건은 바뀔 수 있으니 신청 전 해당 기관에 확인해 주세요.</p>';
     $('sheetBody').innerHTML = html;
@@ -996,6 +1075,16 @@ img{max-width:100%}
     $('hint').textContent = left ? '하나씩 전화만 하시면 됩니다' : '';
     $('barfill').style.width = (total ? ((dn+na)/total*100) : 0) + '%';
     $('banner').hidden = !(total && left === 0);
+    var ob = $('orgList');
+    ob.textContent = '';
+    ORGS.forEach(function(x){
+      var r = document.createElement('button');
+      r.className = 'lrow';
+      r.innerHTML = '<span class="t"><b>' + x.ttl + '</b><span>' + x.sub + '</span></span><span class="c">보기 ▸</span>';
+      r.addEventListener('click', function(){ openSheet(x.id); });
+      ob.appendChild(r);
+    });
+
     var lb = $('laterList');
     lb.textContent = '';
     LATER.filter(function(x){ return !x.when || x.when(S); }).forEach(function(x){
